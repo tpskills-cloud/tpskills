@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — TPSkills</title>
+<link rel="icon" type="image/png" href="Image/TP-favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,350..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  :root {
+    --ink: #12121A;
+    --ink-raised: #1B1B26;
+    --paper: #F3F1F8;
+    --paper-raised: #FFFFFF;
+    --paper-subtle: #E9E6F2;
+    --coral: #FF5A36;
+    --coral-deep: #D8431F;
+    --teal: #1E9E88;
+    --indigo: #5B57E0;
+    --gold: #E6A925;
+    --line: #DCD9E8;
+    --text: #181824;
+    --text-mute: #5A586E;
+    --text-on-ink: #F2F0F7;
+    --text-on-ink-mute: #A4A1B8;
+    --r-s: 10px;
+    --r-m: 18px;
+    --r-l: 26px;
+    --shadow-elevated: 0 28px 60px -24px rgba(18, 18, 26, 0.16);
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #09090F;
+    --ink-raised: #13131D;
+    --paper: #0D0D14;
+    --paper-raised: #161622;
+    --paper-subtle: #1E1E2E;
+    --line: #28283A;
+    --text: #F2F0F7;
+    --text-mute: #9E9BB2;
+    --shadow-elevated: 0 32px 68px -24px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Subtle Architectural Grid Overlay */
+  .architectural-bg {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+  }
+
+  /* Top Scroll Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal), var(--indigo));
+    z-index: 100;
+    width: 0%;
+    transition: width 0.08s linear;
+    box-shadow: 0 0 14px rgba(255, 90, 54, 0.55);
+  }
+
+  /* Sticky Glass Navigation */
+  header.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  header.site-nav.nav-scrolled {
+    box-shadow: 0 14px 34px -18px rgba(18, 18, 26, 0.14);
+  }
+
+  /* Directional Scroll Reveal Animations */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px) scale(0.99);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.scroll-reveal-up {
+    transform: translateY(-26px) scale(0.99);
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Hero Staggered Entrance */
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: heroRevealIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-reveal.d1 { animation-delay: 0.06s; }
+  .hero-reveal.d2 { animation-delay: 0.16s; }
+  .hero-reveal.d3 { animation-delay: 0.28s; }
+  .hero-reveal.d4 { animation-delay: 0.40s; }
+
+  @keyframes heroRevealIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Interactive Spotlight Surface */
+  .spotlight-card {
+    position: relative;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    overflow: hidden;
+    scroll-margin-top: 108px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      580px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      color-mix(in srgb, var(--track-color, var(--coral)) 12%, transparent),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  .spotlight-card:hover {
+    border-color: color-mix(in srgb, var(--track-color, var(--coral)) 45%, var(--line));
+  }
+  .spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Buttons */
+  .btn-tp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: var(--r-s);
+    font-weight: 600;
+    font-size: 0.93rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-tp:hover {
+    transform: translateY(-2px);
+  }
+  .btn-tp:active {
+    transform: translateY(0);
+  }
+  .btn-coral {
+    background: var(--coral);
+    color: #ffffff;
+    box-shadow: 0 8px 22px -8px rgba(255, 90, 54, 0.55);
+  }
+  .btn-coral:hover {
+    background: var(--coral-deep);
+    box-shadow: 0 14px 28px -8px rgba(255, 90, 54, 0.7);
+  }
+  .btn-ghost {
+    background: color-mix(in srgb, var(--paper-raised) 70%, transparent);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--text-mute);
+    background: var(--paper-raised);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal, .hero-reveal {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Scroll Progress Indicator -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Sticky Navigation -->
+<header class="site-nav" id="siteNav">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+    <!-- Brand Logo -->
+    <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+      <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-br from-[#FF5A36] via-[#D8431F] to-[#5B57E0] shadow-md group-hover:scale-105 transition-transform">
+        <img src="Image/TP.jpg" alt="TPSkills logo" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-col">
+        <span class="font-display font-bold text-xl leading-none tracking-tight">TPSkills</span>
+        <span class="mono text-[10px] tracking-widest uppercase opacity-60 mt-0.5">AI Economy Academy</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Pill -->
+    <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-[var(--line)] bg-[var(--paper-raised)]/80 backdrop-blur-md">
+      <a href="index.html#courses" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Courses</a>
+      <a href="index.html#certificate" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Certificate</a>
+      <a href="index.html#why" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Why TPSkills</a>
+      <a href="index.html#faq" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">FAQ</a>
+      <a href="#top" class="px-4 py-1.5 rounded-full text-sm font-medium bg-[#FF5A36] text-white transition-all">Privacy</a>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2.5">
+      <!-- Theme Toggle -->
+      <button id="themeToggle" aria-label="Toggle color theme" class="w-10 h-10 rounded-xl border border-[var(--line)] bg-[var(--paper-raised)] flex items-center justify-center text-[var(--text)] hover:border-[var(--coral)] transition-colors">
+        <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4"></i>
+        <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 hidden text-[#E6A925]"></i>
+      </button>
+
+      <a class="btn-tp btn-coral !py-2.5 !px-4 !text-xs sm:!text-sm" href="index.html#register">
+        <span>Register now</span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </a>
+
+      <!-- Mobile Menu Trigger -->
+      <button class="md:hidden w-10 h-10 rounded-xl border border-[var(--line)] bg-[var(--paper-raised)] flex flex-col items-center justify-center gap-1" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-transform"></span>
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-opacity"></span>
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-transform"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="hidden md:hidden border-t border-[var(--line)] bg-[var(--paper-raised)] px-6 py-4 space-y-2" id="mobileMenu">
+    <a href="index.html#courses" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Courses</a>
+    <a href="index.html#certificate" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Certificate</a>
+    <a href="index.html#why" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Why TPSkills</a>
+    <a href="index.html#faq" class="block py-2.5 font-medium border-b border-[var(--line)]/60">FAQ</a>
+    <a href="index.html#register" class="block py-2.5 font-semibold text-[#FF5A36]">Register now →</a>
+  </div>
+</header>
+
+<!-- Hero Header -->
+<section id="top" class="relative overflow-hidden border-b border-[var(--line)] architectural-bg">
+  <div class="pointer-events-none absolute -top-24 right-0 w-[520px] h-[420px] rounded-full bg-[#FF5A36]/12 blur-[100px]"></div>
+  <div class="pointer-events-none absolute bottom-0 left-1/3 w-[440px] h-[340px] rounded-full bg-[#1E9E88]/10 blur-[100px]"></div>
+
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end relative z-10">
+    <div class="lg:col-span-8">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#1E9E88]/30 bg-[#1E9E88]/10 text-[#1E9E88] mono text-xs font-medium mb-6 hero-reveal d1">
+        <span class="w-2 h-2 rounded-full bg-[#1E9E88]"></span>
+        <span>TRANSPARENT · RESPECTFUL · LEARNER-FIRST</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl leading-[1.04] tracking-tight hero-reveal d2">
+        Your privacy, handled with <em class="italic font-normal text-[#FF5A36] underline decoration-[#FF5A36]/30 decoration-2 underline-offset-8">clarity</em>.
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-[var(--text-mute)] max-w-[58ch] leading-relaxed hero-reveal d3">
+        This Privacy Policy explains what information TPSkills gathers when you explore our platform or join a live cohort, why we need it, how we safeguard it, and the control you always keep over your personal details.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3 hero-reveal d4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[var(--paper-raised)] border border-[var(--line)] mono text-xs text-[var(--text)]">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#FF5A36]"></i>
+          <span>Last updated: 7 December 2026</span>
+        </span>
+        <a href="#contact-privacy" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[var(--paper-raised)] border border-[var(--line)] hover:border-[#FF5A36] mono text-xs text-[var(--text-mute)] hover:text-[var(--text)] transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-[#1E9E88]"></i>
+          <span>Privacy inquiries</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- At-a-Glance Highlights Card -->
+    <div class="lg:col-span-4 hero-reveal d4">
+      <div class="rounded-[18px] border border-[var(--line)] bg-[var(--paper-raised)] p-6 shadow-sm">
+        <div class="mono text-[11px] uppercase tracking-widest text-[var(--text-mute)] mb-4">AT A GLANCE</div>
+        <div class="space-y-3.5 text-sm">
+          <div class="flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#FF5A36] shrink-0 mt-0.5"></i>
+            <span class="text-[var(--text-mute)]"><strong class="text-[var(--text)]">Purpose-driven only:</strong> We collect what helps you enrol, learn, and earn your credential.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="globe" class="w-4 h-4 text-[#1E9E88] shrink-0 mt-0.5"></i>
+            <span class="text-[var(--text-mute)]"><strong class="text-[var(--text)]">Open to everyone:</strong> Fair, respectful data practices built for learners from every background.</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#5B57E0] shrink-0 mt-0.5"></i>
+            <span class="text-[var(--text-mute)]"><strong class="text-[var(--text)]">You stay in control:</strong> Request access, updates, or removal of your data anytime.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Policy Content Layout -->
+<main class="py-16 sm:py-24">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+    <!-- Left Sticky Contents Navigation -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-28 scroll-reveal">
+      <div class="rounded-[18px] border border-[var(--line)] bg-[var(--paper-raised)] p-6">
+        <div class="mono text-xs uppercase tracking-widest text-[#FF5A36] mb-2 flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#FF5A36]"></span>
+          <span>ON THIS PAGE</span>
+        </div>
+        <p class="text-xs text-[var(--text-mute)] mb-5">
+          Navigate directly to any section below.
+        </p>
+
+        <nav class="space-y-1.5" id="policyToc">
+          <a href="#who-we-are" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#FF5A36]">01</span>
+            <span>About TPSkills & Scope</span>
+          </a>
+          <a href="#what-we-collect" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#1E9E88]">02</span>
+            <span>Information We Collect</span>
+          </a>
+          <a href="#how-we-use" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#5B57E0]">03</span>
+            <span>How We Use Your Details</span>
+          </a>
+          <a href="#accessible-to-everyone" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#E6A925]">04</span>
+            <span>Accessible to Everyone</span>
+          </a>
+          <a href="#sharing-and-retention" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#FF5A36]">05</span>
+            <span>Sharing, Security & Retention</span>
+          </a>
+          <a href="#your-rights" class="toc-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] hover:bg-[var(--paper)] transition-all">
+            <span class="mono text-xs text-[#1E9E88]">06</span>
+            <span>Your Choices & Contact</span>
+          </a>
+        </nav>
+
+        <div class="mt-6 pt-5 border-t border-[var(--line)]">
+          <a href="index.html" class="inline-flex items-center gap-2 text-xs mono uppercase tracking-wider text-[var(--text-mute)] hover:text-[#FF5A36] transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Return to TPSkills Home</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Policy Sections -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- 01. About TPSkills & Scope -->
+      <article id="who-we-are" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#FF5A36;">
+        <div class="mono text-xs font-semibold text-[#FF5A36] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#FF5A36]"></span>
+          <span>SECTION 01</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">1. About TPSkills & Scope</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
+          <strong class="text-[var(--text)] font-semibold">TPSkills</strong> (“we”, “our”, or “us”) is an online tech education academy delivering practical, live-cohort training in Artificial Intelligence, Data Analysis, Cybersecurity, and AI Automation. We take responsibility for looking after the personal information you entrust to us.
+        </p>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed m-0">
+          This policy applies whenever you browse our website, ask about upcoming cohorts, register for a career track, participate in live classes and project labs, earn a Certificate of Completion, or communicate with our team via email or WhatsApp.
+        </p>
+      </article>
+
+      <!-- 02. Information We Collect -->
+      <article id="what-we-collect" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#1E9E88;">
+        <div class="mono text-xs font-semibold text-[#1E9E88] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#1E9E88]"></span>
+          <span>SECTION 02</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">2. Information We Collect</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-5">
+          We only collect details that are genuinely relevant to guiding you from registration to graduation. Depending on how you interact with TPSkills, this may include:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t border-[var(--line)]">
+          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
+              <i data-lucide="user-check" class="w-4 h-4 text-[#1E9E88]"></i>
+              <span>Contact & Registration Info</span>
+            </div>
+            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
+              Your full name, email address, phone or WhatsApp number, and the career track you choose to explore or join.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-[#1E9E88]"></i>
+              <span>Learning & Cohort Activity</span>
+            </div>
+            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
+              Cohort attendance, hands-on lab submissions, capstone projects, feedback, and details needed to issue your verified certificate.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
+              <i data-lucide="receipt" class="w-4 h-4 text-[#1E9E88]"></i>
+              <span>Billing & Support Records</span>
+            </div>
+            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
+              Payment plan arrangements, transaction references, sponsor or employer billing details (if applicable), and support conversations.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
+              <i data-lucide="laptop" class="w-4 h-4 text-[#1E9E88]"></i>
+              <span>Basic Technical Signals</span>
+            </div>
+            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
+              Standard browser, device, and usage metrics that help keep our pages responsive, reliable, and secure across devices.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03. How We Use Your Details -->
+      <article id="how-we-use" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#5B57E0;">
+        <div class="mono text-xs font-semibold text-[#5B57E0] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#5B57E0]"></span>
+          <span>SECTION 03</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">3. How We Use Your Details</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
+          Your information enables us to deliver a smooth, human-centered learning experience from your very first question through course completion. Specifically, we use it to:
+        </p>
+        <ul class="space-y-2.5 text-sm sm:text-[15px] text-[var(--text-mute)] mb-5">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5B57E0] shrink-0 mt-1"></i>
+            <span>Answer track inquiries, guide you through cohort dates, and arrange flexible payment options.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5B57E0] shrink-0 mt-1"></i>
+            <span>Onboard you into your live cohort group, deliver classes, review projects, and issue Certificates of Completion.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5B57E0] shrink-0 mt-1"></i>
+            <span>Protect our website, learning communities, and accounts against misuse or unauthorized access, and meet applicable legal obligations.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#5B57E0] shrink-0 mt-1"></i>
+            <span>Share occasional announcements about new tracks or open cohorts when you have chosen to hear from us—and you may opt out at any time with a quick reply or unsubscribe click.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 04. Accessible to Everyone (Mission-Aligned) -->
+      <article id="accessible-to-everyone" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#E6A925;">
+        <div class="mono text-xs font-semibold text-[#D99B16] dark:text-[#E6A925] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#E6A925]"></span>
+          <span>SECTION 04 · OUR MISSION IN PRACTICE</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">4. Accessible to Everyone</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
+          Our mission is rooted in a simple belief: <strong class="text-[var(--text)] font-semibold">the AI-driven economy should be open to everyone</strong>—not only people who already work in tech. Whether you are a career switcher, a student, or a working professional starting with zero prior technical experience, TPSkills is built to welcome you without unnecessary barriers or gatekeeping.
+        </p>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
+          That same commitment guides how we handle your data. We do not demand invasive background records or unnecessary personal details just to let you learn. Every learner receives the same standard of privacy, respect, and transparency regardless of background, location, or career stage.
+        </p>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed m-0">
+          If your training is sponsored by an employer or partner organisation, we only confirm enrolment or completion milestones relevant to that sponsorship. And we will always ask for your separate permission before featuring your name, photo, capstone showcase, or testimonial publicly.
+        </p>
+      </article>
+
+      <!-- 05. Sharing, Security & Retention -->
+      <article id="sharing-and-retention" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#FF5A36;">
+        <div class="mono text-xs font-semibold text-[#FF5A36] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#FF5A36]"></span>
+          <span>SECTION 05</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">5. Sharing, Security & Retention</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
+          We never sell your personal information. We only share data when it is essential to running your learning experience—such as with our live instructors and trusted service providers handling payment processing, cloud hosting, cohort communications, or classroom tools. We may also share information if required to comply with a valid legal request. When trusted tools operate across borders, we rely on appropriate contractual and security safeguards.
+        </p>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed m-0">
+          We apply practical administrative and technical measures to guard your records against loss or unauthorized access. We keep your information only for as long as needed to run your cohort, verify your TPSkills certificate, maintain financial or operational records, and resolve any questions or disputes.
+        </p>
+      </article>
+
+      <!-- 06. Your Choices & Contact -->
+      <article id="your-rights" class="spotlight-card p-7 sm:p-9 scroll-reveal" style="--track-color:#1E9E88;">
+        <div class="mono text-xs font-semibold text-[#1E9E88] flex items-center gap-2 mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#1E9E88]"></span>
+          <span>SECTION 06</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl mb-4">6. Your Choices & How to Reach Us</h2>
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-5">
+          You remain in control of your personal details. Depending on applicable law, you may ask us to provide a copy of the information we hold about you, fix inaccurate details, delete information we no longer need, limit certain uses, or withdraw consent you previously gave (such as marketing messages or testimonial permissions).
+        </p>
+        <div class="p-4 sm:p-5 rounded-xl bg-[var(--paper)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-sm text-[var(--text-mute)]">
+            Send an email to <strong class="text-[var(--text)] font-semibold">techpromptskillss@gmail.com</strong> with the subject <span class="mono text-xs px-2 py-0.5 rounded bg-[var(--paper-raised)] border border-[var(--line)] text-[var(--text)]">“Privacy Request”</span> and we will respond promptly.
+          </div>
+          <a href="mailto:techpromptskillss@gmail.com?subject=Privacy%20Request" class="btn-tp btn-coral !py-2.5 !px-4 !text-xs shrink-0">
+            <span>Send Request</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<!-- Dark Contact CTA Band (Matching Main Site Registration Theme) -->
+<section id="contact-privacy" class="bg-[#12121A] text-[#F2F0F7] py-16 sm:py-20 relative overflow-hidden scroll-reveal">
+  <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#FF5A36]/15 blur-[110px]"></div>
+  <div class="pointer-events-none absolute bottom-0 right-10 w-96 h-96 rounded-full bg-[#5B57E0]/15 blur-[110px]"></div>
+
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <div class="max-w-2xl">
+      <div class="mono text-xs uppercase tracking-widest text-[#FF5A36] mb-3 flex items-center gap-2">
+        <span class="w-4 h-[1px] bg-[#FF5A36]"></span>
+        <span>PRIVACY SUPPORT</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl text-white leading-tight">Questions about this policy?</h2>
+      <p class="mt-3 text-[#A4A1B8] text-base m-0">
+        If anything here is unclear—or you want to update your details or preferences—reach out directly to the TPSkills team.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3.5">
+      <a href="mailto:techpromptskillss@gmail.com?subject=Privacy%20Policy%20Question" class="btn-tp btn-coral">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+        <span>Email TPSkills</span>
+      </a>
+      <a href="https://wa.me/2348164267005" target="_blank" rel="noopener" class="btn-tp bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-white">
+        <img class="w-4 h-4 object-contain" src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+        <span>Message on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-10 border-t border-[var(--line)] bg-[var(--paper-raised)]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="relative w-8 h-8 rounded-lg overflow-hidden bg-gradient-to-br from-[#FF5A36] to-[#5B57E0]">
+        <img src="Image/TP.jpg" alt="TPSkills logo" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none'">
+      </div>
+      <span class="font-display font-bold text-lg">TPSkills</span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-6 text-sm text-[var(--text-mute)]">
+      <a href="index.html#courses" class="hover:text-[var(--text)] transition-colors">Courses</a>
+      <a href="index.html#certificate" class="hover:text-[var(--text)] transition-colors">Certificate</a>
+      <a href="index.html#why" class="hover:text-[var(--text)] transition-colors">Why TPSkills</a>
+      <a href="index.html#faq" class="hover:text-[var(--text)] transition-colors">FAQ</a>
+      <a href="#top" class="text-[#FF5A36] font-medium">Privacy Policy</a>
+    </div>
+
+    <p class="text-xs text-[var(--text-mute)] m-0">
+      © 2026 TPSkills. Closing the tech skills gap, one cohort at a time.
+    </p>
+  </div>
+</footer>
+
+<!-- Custom Notification Toast -->
+<div id="tpToast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm rounded-2xl bg-[#12121A] text-white border border-white/15 px-4 py-3.5 shadow-2xl flex items-center gap-3 text-sm">
+  <span class="w-2.5 h-2.5 rounded-full bg-[#1E9E88] shrink-0"></span>
+  <span id="tpToastText">Ready!</span>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // --- 1. Theme Switcher (Light / Dark) ---
+  const rootEl = document.documentElement;
+  const themeToggleBtn = document.getElementById('themeToggle');
+  const iconMoon = document.getElementById('themeIconMoon');
+  const iconSun = document.getElementById('themeIconSun');
+
+  function applyTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+      iconMoon.classList.add('hidden');
+      iconSun.classList.remove('hidden');
+    } else {
+      iconSun.classList.add('hidden');
+      iconMoon.classList.remove('hidden');
+    }
+  }
+
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const current = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(current);
+    showToast(`Switched to ${current} theme`);
+  });
+
+  // --- 2. Spotlight Mouse Tracking for Cards ---
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // --- 3. Mobile Menu Drawer ---
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    hamburger.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // --- 4. Scroll Progress + Active TOC Highlighting + Directional Reveal ---
+  const progressBar = document.getElementById('progressBar');
+  const siteNav = document.getElementById('siteNav');
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const sectionIds = [
+    'who-we-are',
+    'what-we-collect',
+    'how-we-use',
+    'accessible-to-everyone',
+    'sharing-and-retention',
+    'your-rights'
+  ];
+  const trackedSections = sectionIds.map(id => document.getElementById(id));
+
+  let lastScrollY = window.scrollY;
+  let scrollDirection = 'down';
+
+  function onScroll() {
+    const h = document.documentElement;
+    const maxScroll = h.scrollHeight - h.clientHeight;
+    const scrolled = maxScroll > 0 ? (h.scrollTop / maxScroll) * 100 : 0;
+    progressBar.style.width = scrolled + '%';
+
+    scrollDirection = window.scrollY < lastScrollY ? 'up' : 'down';
+    lastScrollY = window.scrollY;
+
+    siteNav.classList.toggle('nav-scrolled', window.scrollY > 24);
+
+    let currentId = 'who-we-are';
+    trackedSections.forEach(sec => {
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 180) currentId = sec.id;
+    });
+
+    tocLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === '#' + currentId;
+      if (isActive) {
+        link.classList.add('bg-[var(--paper)]', 'text-[var(--text)]', 'font-semibold');
+        link.classList.remove('text-[var(--text-mute)]');
+      } else {
+        link.classList.remove('bg-[var(--paper)]', 'text-[var(--text)]', 'font-semibold');
+        link.classList.add('text-[var(--text-mute)]');
+      }
+    });
+  }
+
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const revealElements = document.querySelectorAll('.scroll-reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.toggle('scroll-reveal-up', scrollDirection === 'up');
+        requestAnimationFrame(() => entry.target.classList.add('is-visible'));
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // --- 5. Toast Helper ---
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('tpToast');
+    document.getElementById('tpToastText').textContent = msg;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 3200);
+  }
+</script>
+</body>
+</html>
