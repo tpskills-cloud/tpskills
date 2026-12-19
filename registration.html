@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — TPSkills</title>
+<link rel="icon" type="image/png" href="Image/TP-favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,350..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  :root {
+    --ink: #12121A;
+    --ink-raised: #1B1B26;
+    --paper: #F3F1F8;
+    --paper-raised: #FFFFFF;
+    --paper-subtle: #E9E6F2;
+    --coral: #FF5A36;
+    --coral-deep: #D8431F;
+    --teal: #1E9E88;
+    --indigo: #5B57E0;
+    --gold: #E6A925;
+    --line: #DCD9E8;
+    --text: #181824;
+    --text-mute: #5A586E;
+    --text-on-ink: #F2F0F7;
+    --text-on-ink-mute: #A4A1B8;
+    --r-s: 10px;
+    --r-m: 18px;
+    --r-l: 26px;
+    --shadow-elevated: 0 28px 60px -24px rgba(18, 18, 26, 0.16);
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #09090F;
+    --ink-raised: #13131D;
+    --paper: #0D0D14;
+    --paper-raised: #161622;
+    --paper-subtle: #1E1E2E;
+    --line: #28283A;
+    --text: #F2F0F7;
+    --text-mute: #9E9BB2;
+    --shadow-elevated: 0 32px 68px -24px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Subtle Architectural Grid Overlay */
+  .architectural-bg {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+  }
+
+  /* Top Scroll Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--teal), var(--indigo));
+    z-index: 100;
+    width: 0%;
+    transition: width 0.08s linear;
+    box-shadow: 0 0 14px rgba(255, 90, 54, 0.55);
+  }
+
+  /* Sticky Glass Navigation */
+  header.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  header.site-nav.nav-scrolled {
+    box-shadow: 0 14px 34px -18px rgba(18, 18, 26, 0.14);
+  }
+
+  /* Directional Scroll Reveal Animations */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.99);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.scroll-reveal-up {
+    transform: translateY(-24px) scale(0.99);
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Hero Staggered Entrance */
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroRevealIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-reveal.d1 { animation-delay: 0.06s; }
+  .hero-reveal.d2 { animation-delay: 0.16s; }
+  .hero-reveal.d3 { animation-delay: 0.26s; }
+  .hero-reveal.d4 { animation-delay: 0.36s; }
+
+  @keyframes heroRevealIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Interactive Spotlight Surface */
+  .spotlight-card {
+    position: relative;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      580px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      color-mix(in srgb, var(--track-color, var(--coral)) 11%, transparent),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  .spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Payment Option Selector Cards */
+  .payment-option-card {
+    position: relative;
+    text-align: left;
+    background: var(--paper-raised);
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-m);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+  .payment-option-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--plan-accent, var(--coral)) 55%, var(--line));
+  }
+  .payment-option-card[aria-selected="true"] {
+    border-color: var(--plan-accent, var(--coral));
+    background: color-mix(in srgb, var(--plan-accent, var(--coral)) 6%, var(--paper-raised));
+    box-shadow: 0 22px 46px -24px color-mix(in srgb, var(--plan-accent, var(--coral)) 45%, transparent);
+  }
+  .payment-option-card[aria-selected="true"] .radio-ring {
+    border-color: var(--plan-accent, var(--coral));
+    background-color: var(--plan-accent, var(--coral));
+  }
+  .payment-option-card[aria-selected="true"] .radio-dot {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .radio-dot {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  }
+
+  /* Interactive Course Choice Tiles */
+  .course-choice-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .course-choice-tile:hover {
+    border-color: color-mix(in srgb, var(--course-accent, var(--coral)) 55%, var(--line));
+    transform: translateY(-1px);
+  }
+  .course-choice-tile[data-selected="true"] {
+    border-color: var(--course-accent, var(--coral));
+    background: color-mix(in srgb, var(--course-accent, var(--coral)) 10%, var(--paper-raised));
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--course-accent, var(--coral)) 65%, transparent);
+  }
+  .course-choice-tile[data-selected="true"] .course-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .course-check {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Panel Entrance Animation */
+  @keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .panel-animate {
+    animation: panelFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Form Inputs */
+  .tp-input {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 0.94rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .tp-input::placeholder {
+    color: var(--text-mute);
+    opacity: 0.72;
+  }
+  .tp-input:focus {
+    outline: none;
+    border-color: var(--focus-accent, var(--coral));
+    background: var(--paper-raised);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-accent, var(--coral)) 16%, transparent);
+  }
+
+  /* Buttons */
+  .btn-tp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: var(--r-s);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-tp:hover {
+    transform: translateY(-2px);
+  }
+  .btn-tp:active {
+    transform: translateY(0);
+  }
+  .btn-coral {
+    background: var(--coral);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(255, 90, 54, 0.55);
+  }
+  .btn-coral:hover {
+    background: var(--coral-deep);
+    box-shadow: 0 16px 30px -8px rgba(255, 90, 54, 0.7);
+  }
+  .btn-teal {
+    background: var(--teal);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(30, 158, 136, 0.52);
+  }
+  .btn-teal:hover {
+    background: #178270;
+    box-shadow: 0 16px 30px -8px rgba(30, 158, 136, 0.68);
+  }
+  .btn-ghost {
+    background: color-mix(in srgb, var(--paper-raised) 70%, transparent);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--text-mute);
+    background: var(--paper-raised);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal, .hero-reveal, .panel-animate {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Scroll Progress Indicator -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Sticky Glass Navigation -->
+<header class="site-nav" id="siteNav">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-3 group focus:outline-none">
+      <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-br from-[#FF5A36] via-[#D8431F] to-[#5B57E0] shadow-md group-hover:scale-105 transition-transform">
+        <img src="Image/TP.jpg" alt="TPSkills logo" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-col">
+        <span class="font-display font-bold text-xl leading-none tracking-tight">TPSkills</span>
+        <span class="mono text-[10px] tracking-widest uppercase opacity-60 mt-0.5">AI Economy Academy</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Pill -->
+    <nav class="hidden md:flex items-center gap-1 p-1.5 rounded-full border border-[var(--line)] bg-[var(--paper-raised)]/80 backdrop-blur-md">
+      <a href="/#courses" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Courses</a>
+      <a href="/#certificate" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Certificate</a>
+      <a href="/#why" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">Why TPSkills</a>
+      <a href="/#faq" class="px-4 py-1.5 rounded-full text-sm font-medium text-[var(--text-mute)] hover:text-[var(--text)] transition-all">FAQ</a>
+      <a href="#top" class="px-4 py-1.5 rounded-full text-sm font-medium bg-[#FF5A36] text-white transition-all">Register</a>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2.5">
+      <!-- Theme Toggle -->
+      <button id="themeToggle" aria-label="Toggle color theme" class="w-10 h-10 rounded-xl border border-[var(--line)] bg-[var(--paper-raised)] flex items-center justify-center text-[var(--text)] hover:border-[var(--coral)] transition-colors">
+        <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4"></i>
+        <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 hidden text-[#E6A925]"></i>
+      </button>
+
+      <a class="btn-tp btn-ghost !py-2.5 !px-4 !text-xs sm:!text-sm hidden sm:inline-flex" href="/">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to home</span>
+      </a>
+
+      <!-- Mobile Menu Trigger -->
+      <button class="md:hidden w-10 h-10 rounded-xl border border-[var(--line)] bg-[var(--paper-raised)] flex flex-col items-center justify-center gap-1" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-transform"></span>
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-opacity"></span>
+        <span class="w-4 h-0.5 bg-[var(--text)] transition-transform"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="hidden md:hidden border-t border-[var(--line)] bg-[var(--paper-raised)] px-6 py-4 space-y-2" id="mobileMenu">
+    <a href="/#courses" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Courses</a>
+    <a href="/#certificate" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Certificate</a>
+    <a href="/#why" class="block py-2.5 font-medium border-b border-[var(--line)]/60">Why TPSkills</a>
+    <a href="/#faq" class="block py-2.5 font-medium border-b border-[var(--line)]/60">FAQ</a>
+    <a href="/" class="block py-2.5 font-semibold text-[#FF5A36]">← Back to home</a>
+  </div>
+</header>
+
+<!-- Hero Header -->
+<section id="top" class="relative overflow-hidden border-b border-[var(--line)] architectural-bg">
+  <div class="pointer-events-none absolute -top-24 right-0 w-[520px] h-[420px] rounded-full bg-[#FF5A36]/12 blur-[100px]"></div>
+  <div class="pointer-events-none absolute bottom-0 left-1/3 w-[440px] h-[340px] rounded-full bg-[#1E9E88]/10 blur-[100px]"></div>
+
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-10">
+    <div class="lg:col-span-8">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#FF5A36]/30 bg-[#FF5A36]/10 text-[#D8431F] dark:text-[#FF5A36] mono text-xs font-medium mb-5 hero-reveal d1">
+        <span class="w-2 h-2 rounded-full bg-[#FF5A36] animate-ping"></span>
+        <span>COHORT REGISTRATION · ROLLING ADMISSIONS</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.05] tracking-tight hero-reveal d2">
+        Reserve your seat in the <em class="italic font-normal text-[#FF5A36] underline decoration-[#FF5A36]/30 decoration-2 underline-offset-8">next cohort</em>.
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-[var(--text-mute)] max-w-[58ch] leading-relaxed hero-reveal d3">
+        Choose between a single full payment or a two-part installment plan, pick your career track, and head straight to checkout to lock in your spot.
+      </p>
+    </div>
+
+    <!-- Included With Every Seat Card -->
+    <div class="lg:col-span-4 hero-reveal d4">
+      <div class="rounded-[18px] border border-[var(--line)] bg-[var(--paper-raised)] p-5 shadow-sm">
+        <div class="mono text-[11px] uppercase tracking-widest text-[var(--text-mute)] mb-3.5">INCLUDED WITH EVERY SEAT</div>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="video" class="w-4 h-4 text-[#FF5A36] shrink-0"></i>
+            <span class="text-[var(--text-mute)]">Live instructor-led online cohorts</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="folder-git-2" class="w-4 h-4 text-[#1E9E88] shrink-0"></i>
+            <span class="text-[var(--text-mute)]">Portfolio-ready capstone project</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="award" class="w-4 h-4 text-[#5B57E0] shrink-0"></i>
+            <span class="text-[var(--text-mute)]">Verified Certificate of Completion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Registration Workspace -->
+<main class="py-14 sm:py-20">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+    <!-- Left 7 Columns: Payment Options + Registration Forms -->
+    <div class="lg:col-span-7 space-y-7">
+
+      <!-- Step 01: Payment Option Selector -->
+      <div class="scroll-reveal">
+        <div class="mono text-xs uppercase tracking-widest text-[var(--text-mute)] mb-3.5 flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#FF5A36]"></span>
+          <span>STEP 01 · CHOOSE YOUR PAYMENT OPTION</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" role="tablist" aria-label="Payment options">
+          <!-- Option 1: Full Payment -->
+          <button
+            type="button"
+            role="tab"
+            id="tabFull"
+            aria-selected="true"
+            aria-controls="panelFull"
+            onclick="selectPaymentOption('full')"
+            class="payment-option-card p-5 flex flex-col gap-3"
+            style="--plan-accent:#FF5A36;"
+          >
+            <div class="flex items-start justify-between gap-3 w-full">
+              <div class="w-11 h-11 rounded-xl bg-[#FF5A36]/12 text-[#FF5A36] flex items-center justify-center shrink-0">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FF5A36]/12 text-[#D8431F] dark:text-[#FF5A36]">One-Time</span>
+                <span class="radio-ring w-5 h-5 rounded-full border-2 border-[var(--line)] flex items-center justify-center transition-colors">
+                  <span class="radio-dot w-2 h-2 rounded-full bg-white"></span>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl text-[var(--text)]">Full Payment</h2>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--text-mute)] m-0 leading-relaxed">
+                Settle your entire tuition in one upfront payment with nothing left due during your cohort.
+              </p>
+            </div>
+          </button>
+
+          <!-- Option 2: Installment Payment -->
+          <button
+            type="button"
+            role="tab"
+            id="tabInstallment"
+            aria-selected="false"
+            aria-controls="panelInstallment"
+            onclick="selectPaymentOption('installment')"
+            class="payment-option-card p-5 flex flex-col gap-3"
+            style="--plan-accent:#1E9E88;"
+          >
+            <div class="flex items-start justify-between gap-3 w-full">
+              <div class="w-11 h-11 rounded-xl bg-[#1E9E88]/12 text-[#1E9E88] flex items-center justify-center shrink-0">
+                <i data-lucide="calendar-range" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#1E9E88]/12 text-[#1E9E88]">2 Installments</span>
+                <span class="radio-ring w-5 h-5 rounded-full border-2 border-[var(--line)] flex items-center justify-center transition-colors">
+                  <span class="radio-dot w-2 h-2 rounded-full bg-white"></span>
+                </span>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl text-[var(--text)]">Installment Payment</h2>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--text-mute)] m-0 leading-relaxed">
+                Start with your first installment today and complete the second payment before the cohort midpoint.
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL A: FULL PAYMENT -->
+      <section
+        id="panelFull"
+        role="tabpanel"
+        aria-labelledby="tabFull"
+        class="spotlight-card p-6 sm:p-9 panel-animate"
+        style="--track-color:#FF5A36; --focus-accent:#FF5A36;"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[var(--line)]">
+          <div>
+            <div class="mono text-xs font-semibold text-[#FF5A36] flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#FF5A36]"></span>
+              <span>STEP 02 · FULL PAYMENT DETAILS</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl">Complete Your Registration</h2>
+            <p class="mt-1 text-sm text-[var(--text-mute)] m-0">
+              Fill in your details below and select your course to proceed to full payment checkout.
+            </p>
+          </div>
+          <span class="mono text-[11px] px-3 py-1.5 rounded-lg bg-[#FF5A36]/10 border border-[#FF5A36]/25 text-[#D8431F] dark:text-[#FF5A36] font-medium">
+            Paid in Full
+          </span>
+        </div>
+
+        <form id="fullPaymentForm" class="mt-6 space-y-5" novalidate>
+          <!-- First Name & Last Name -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="full-first-name" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+                First Name <span class="text-[#FF5A36]">*</span>
+              </label>
+              <input
+                id="full-first-name"
+                name="firstName"
+                type="text"
+                autocomplete="given-name"
+                placeholder="e.g. Alex"
+                required
+                data-sync="firstName"
+                class="tp-input"
+              >
+            </div>
+
+            <div>
+              <label for="full-last-name" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+                Last Name <span class="text-[#FF5A36]">*</span>
+              </label>
+              <input
+                id="full-last-name"
+                name="lastName"
+                type="text"
+                autocomplete="family-name"
+                placeholder="e.g. Adeyemi"
+                required
+                data-sync="lastName"
+                class="tp-input"
+              >
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="full-email" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+              Email Address <span class="text-[#FF5A36]">*</span>
+            </label>
+            <input
+              id="full-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+              data-sync="email"
+              class="tp-input"
+            >
+            <p class="mt-1.5 text-xs text-[var(--text-mute)] m-0">
+              Your seat confirmation and direct cohort invite link will be sent here.
+            </p>
+          </div>
+
+          <!-- WhatsApp Number -->
+          <div>
+            <label for="full-whatsapp" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+              WhatsApp Number <span class="text-[#FF5A36]">*</span>
+            </label>
+            <input
+              id="full-whatsapp"
+              name="whatsapp"
+              type="tel"
+              autocomplete="tel"
+              placeholder="+234 800 000 0000"
+              required
+              data-sync="whatsapp"
+              class="tp-input"
+            >
+            <p class="mt-1.5 text-xs text-[var(--text-mute)] m-0">
+              Used to onboard you into your live cohort group before day one.
+            </p>
+          </div>
+
+          <!-- Select Any of the 4 Available Courses -->
+          <div>
+            <label class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-2">
+              Select Your Course <span class="text-[#FF5A36]">*</span>
+            </label>
+            <input type="hidden" name="course" id="full-course" value="" required data-sync="course">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-course-group="full">
+              <button type="button" class="course-choice-tile" data-course-value="Artificial Intelligence" data-selected="false" style="--course-accent:#FF5A36;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF5A36] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Artificial Intelligence</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 01 · 10 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#FF5A36] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="Data Analysis" data-selected="false" style="--course-accent:#1E9E88;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1E9E88] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Data Analysis</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 02 · 10 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#1E9E88] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="Cybersecurity" data-selected="false" style="--course-accent:#5B57E0;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#5B57E0] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Cybersecurity</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 03 · 12 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#5B57E0] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="AI Automation" data-selected="false" style="--course-accent:#E6A925;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#E6A925] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">AI Automation</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 04 · 6 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#E6A925] shrink-0"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- CTA to Payment Page -->
+          <div class="pt-2">
+            <button type="submit" class="btn-tp btn-coral w-full !py-4 !text-base">
+              <span>Continue to Full Payment</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <p class="text-xs text-[var(--text-mute)] text-center m-0 pt-1">
+            By continuing, you agree to TPSkills’
+            <a href="/terms" class="underline hover:text-[var(--text)] transition-colors">Terms of Service</a>,
+            <a href="/privacy" class="underline hover:text-[var(--text)] transition-colors">Privacy Policy</a>, and
+            <a href="/refund" class="underline hover:text-[var(--text)] transition-colors">Refund Policy</a>.
+          </p>
+        </form>
+      </section>
+
+      <!-- PANEL B: INSTALLMENT PAYMENT -->
+      <section
+        id="panelInstallment"
+        role="tabpanel"
+        aria-labelledby="tabInstallment"
+        class="spotlight-card p-6 sm:p-9 hidden"
+        style="--track-color:#1E9E88; --focus-accent:#1E9E88;"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[var(--line)]">
+          <div>
+            <div class="mono text-xs font-semibold text-[#1E9E88] flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#1E9E88]"></span>
+              <span>STEP 02 · INSTALLMENT PAYMENT DETAILS</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl">Complete Your Registration</h2>
+            <p class="mt-1 text-sm text-[var(--text-mute)] m-0">
+              Lock in your cohort seat with your initial installment and settle the balance midway through training.
+            </p>
+          </div>
+          <span class="mono text-[11px] px-3 py-1.5 rounded-lg bg-[#1E9E88]/12 border border-[#1E9E88]/30 text-[#1E9E88] font-medium">
+            2-Part Schedule
+          </span>
+        </div>
+
+        <!-- Cohort Midpoint Installment Policy Banner -->
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-[#E6A925]/[0.09] border border-[#E6A925]/35 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-[#E6A925]/20 text-[#D99B16] dark:text-[#E6A925] flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          </div>
+          <div class="text-sm leading-relaxed">
+            <strong class="block text-[var(--text)] font-semibold mb-1">Second Installment Due Before Cohort Midpoint</strong>
+            <p class="text-[var(--text-mute)] m-0">
+              To maintain uninterrupted access to live classes, project reviews, and certification, your second installment must be completed <strong class="text-[var(--text)] font-semibold">before the cohort midpoint</strong>—the halfway mark of your ongoing cohort (for example, in a 4-week cohort, the balance must be settled before the end of Week 2).
+            </p>
+            <p id="dynamicMidpointNote" class="mt-2 mono text-xs text-[#D99B16] dark:text-[#E6A925] font-medium m-0">
+              Select a course below to view its exact midpoint balance deadline.
+            </p>
+          </div>
+        </div>
+
+        <form id="installmentPaymentForm" class="mt-6 space-y-5" novalidate>
+          <!-- First Name & Last Name -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inst-first-name" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+                First Name <span class="text-[#1E9E88]">*</span>
+              </label>
+              <input
+                id="inst-first-name"
+                name="firstName"
+                type="text"
+                autocomplete="given-name"
+                placeholder="e.g. Alex"
+                required
+                data-sync="firstName"
+                class="tp-input"
+              >
+            </div>
+
+            <div>
+              <label for="inst-last-name" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+                Last Name <span class="text-[#1E9E88]">*</span>
+              </label>
+              <input
+                id="inst-last-name"
+                name="lastName"
+                type="text"
+                autocomplete="family-name"
+                placeholder="e.g. Adeyemi"
+                required
+                data-sync="lastName"
+                class="tp-input"
+              >
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="inst-email" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+              Email Address <span class="text-[#1E9E88]">*</span>
+            </label>
+            <input
+              id="inst-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+              data-sync="email"
+              class="tp-input"
+            >
+            <p class="mt-1.5 text-xs text-[var(--text-mute)] m-0">
+              Your seat confirmation, cohort invite link, and midpoint balance reminder will be sent here.
+            </p>
+          </div>
+
+          <!-- WhatsApp Number -->
+          <div>
+            <label for="inst-whatsapp" class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-1.5">
+              WhatsApp Number <span class="text-[#1E9E88]">*</span>
+            </label>
+            <input
+              id="inst-whatsapp"
+              name="whatsapp"
+              type="tel"
+              autocomplete="tel"
+              placeholder="+234 800 000 0000"
+              required
+              data-sync="whatsapp"
+              class="tp-input"
+            >
+            <p class="mt-1.5 text-xs text-[var(--text-mute)] m-0">
+              Used to onboard you into your live cohort group before day one.
+            </p>
+          </div>
+
+          <!-- Select Any of the 4 Available Courses -->
+          <div>
+            <label class="block mono text-xs uppercase tracking-wider text-[var(--text-mute)] mb-2">
+              Select Your Course <span class="text-[#1E9E88]">*</span>
+            </label>
+            <input type="hidden" name="course" id="inst-course" value="" required data-sync="course">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-course-group="installment">
+              <button type="button" class="course-choice-tile" data-course-value="Artificial Intelligence" data-selected="false" style="--course-accent:#FF5A36;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF5A36] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Artificial Intelligence</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 01 · 10 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#FF5A36] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="Data Analysis" data-selected="false" style="--course-accent:#1E9E88;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1E9E88] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Data Analysis</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 02 · 10 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#1E9E88] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="Cybersecurity" data-selected="false" style="--course-accent:#5B57E0;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#5B57E0] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">Cybersecurity</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 03 · 12 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#5B57E0] shrink-0"></i>
+              </button>
+
+              <button type="button" class="course-choice-tile" data-course-value="AI Automation" data-selected="false" style="--course-accent:#E6A925;">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#E6A925] shrink-0"></span>
+                  <div class="min-w-0">
+                    <span class="block text-sm font-semibold text-[var(--text)] truncate">AI Automation</span>
+                    <span class="block mono text-[10px] text-[var(--text-mute)]">Track 04 · 6 Weeks</span>
+                  </div>
+                </div>
+                <i data-lucide="check-circle-2" class="course-check w-4 h-4 text-[#E6A925] shrink-0"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Midpoint Acknowledgement Checkbox -->
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--paper)] border border-[var(--line)] cursor-pointer select-none">
+            <input
+              id="inst-midpoint-ack"
+              type="checkbox"
+              required
+              class="mt-1 w-4 h-4 accent-[#1E9E88] rounded cursor-pointer shrink-0"
+            >
+            <span class="text-xs sm:text-sm text-[var(--text-mute)] leading-relaxed">
+              I understand that my second installment must be paid <strong class="text-[var(--text)] font-medium">before the midpoint</strong> of my ongoing cohort.
+            </span>
+          </label>
+
+          <!-- CTA to Payment Page -->
+          <div class="pt-1">
+            <button type="submit" class="btn-tp btn-teal w-full !py-4 !text-base">
+              <span>Continue to Installment Payment</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <p class="text-xs text-[var(--text-mute)] text-center m-0 pt-1">
+            By continuing, you agree to TPSkills’
+            <a href="/terms" class="underline hover:text-[var(--text)] transition-colors">Terms of Service</a>,
+            <a href="/privacy" class="underline hover:text-[var(--text)] transition-colors">Privacy Policy</a>, and
+            <a href="/refund" class="underline hover:text-[var(--text)] transition-colors">Refund Policy</a>.
+          </p>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- Right 5 Columns: Sticky Summary & Support Sidebar -->
+    <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6 scroll-reveal">
+
+      <!-- Live Registration Summary Card -->
+      <div class="rounded-[22px] bg-[#12121A] text-[#F2F0F7] p-6 sm:p-8 relative overflow-hidden border border-white/10 shadow-2xl">
+        <div id="summaryGlow" class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full blur-[90px] opacity-30 transition-colors duration-500" style="background-color:#FF5A36;"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <span class="mono text-[11px] uppercase tracking-widest text-[#A4A1B8]">REGISTRATION SUMMARY</span>
+            <span id="summaryBadge" class="mono text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full bg-[#FF5A36]/20 text-[#FF5A36]">Full Payment</span>
+          </div>
+
+          <div class="mt-5 space-y-4">
+            <div class="flex items-start justify-between gap-4 text-sm">
+              <span class="text-[#A4A1B8]">Payment Option</span>
+              <strong id="summaryPlanName" class="text-white text-right">Full Payment (One-Time)</strong>
+            </div>
+            <div class="flex items-start justify-between gap-4 text-sm">
+              <span class="text-[#A4A1B8]">Selected Course</span>
+              <strong id="summaryCourseName" class="text-white text-right">Not selected yet</strong>
+            </div>
+            <div class="flex items-start justify-between gap-4 text-sm">
+              <span class="text-[#A4A1B8]">Balance Schedule</span>
+              <strong id="summaryBalanceRule" class="text-[#1E9E88] text-right">Settled in full upfront</strong>
+            </div>
+          </div>
+
+          <!-- Four-Step Onboarding Roadmap -->
+          <div class="mt-7 pt-6 border-t border-white/10">
+            <div class="mono text-[11px] uppercase tracking-widest text-[#A4A1B8] mb-4">YOUR JOURNEY TO DAY ONE</div>
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="mono text-xs font-semibold text-[#FF5A36] bg-[#FF5A36]/15 px-2 py-0.5 rounded shrink-0">01</span>
+                <span class="text-[#A4A1B8]"><strong class="text-white">Choose your track</strong> — pick from AI, Data Analysis, Cybersecurity, or AI Automation.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mono text-xs font-semibold text-[#1E9E88] bg-[#1E9E88]/15 px-2 py-0.5 rounded shrink-0">02</span>
+                <span class="text-[#A4A1B8]"><strong class="text-white">Complete registration</strong> — submit your details and finish checkout.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mono text-xs font-semibold text-[#8783FF] bg-[#5B57E0]/25 px-2 py-0.5 rounded shrink-0">03</span>
+                <span class="text-[#A4A1B8]"><strong class="text-white">Confirm your seat</strong> — we email your confirmation and direct cohort link.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mono text-xs font-semibold text-[#E6A925] bg-[#E6A925]/15 px-2 py-0.5 rounded shrink-0">04</span>
+                <span class="text-[#A4A1B8]"><strong class="text-white">Get onboarded</strong> — join your cohort group with schedules and tools ready.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Admissions Support Card -->
+      <div class="spotlight-card p-6" style="--track-color:#5B57E0;">
+        <div class="mono text-xs uppercase tracking-widest text-[#5B57E0] mb-2 flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#5B57E0]"></span>
+          <span>NEED ASSISTANCE?</span>
+        </div>
+        <h3 class="text-xl mb-1.5">Talk to our admissions team</h3>
+        <p class="text-sm text-[var(--text-mute)] mb-4">
+          Questions about cohort start dates, course selection, or the installment schedule? Message us directly.
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://wa.me/2348164267005" target="_blank" rel="noopener" class="btn-tp btn-ghost !py-2.5 !px-4 !text-xs flex-1">
+            <img class="w-4 h-4 object-contain" src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:techpromptskillss@gmail.com?subject=TPSkills%20Registration%20Inquiry" class="btn-tp btn-ghost !py-2.5 !px-4 !text-xs flex-1">
+            <img class="w-4 h-4 object-contain" src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" alt="Gmail">
+            <span>Email Us</span>
+          </a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="py-10 border-t border-[var(--line)] bg-[var(--paper-raised)]">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3">
+      <div class="relative w-8 h-8 rounded-lg overflow-hidden bg-gradient-to-br from-[#FF5A36] to-[#5B57E0]">
+        <img src="Image/TP.jpg" alt="TPSkills logo" class="w-full h-full object-cover absolute inset-0" onerror="this.style.display='none'">
+      </div>
+      <span class="font-display font-bold text-lg">TPSkills</span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-6 text-sm text-[var(--text-mute)]">
+      <a href="/#courses" class="hover:text-[var(--text)] transition-colors">Courses</a>
+      <a href="/#certificate" class="hover:text-[var(--text)] transition-colors">Certificate</a>
+      <a href="/privacy" class="hover:text-[var(--text)] transition-colors">Privacy Policy</a>
+      <a href="/terms" class="hover:text-[var(--text)] transition-colors">Terms</a>
+      <a href="/refund" class="hover:text-[#FF5A36] transition-colors font-medium">Refund Policy</a>
+    </div>
+
+    <p class="text-xs text-[var(--text-mute)] m-0">
+      © 2027 TPSkills. Closing the tech skills gap, one cohort at a time.
+    </p>
+  </div>
+</footer>
+
+<!-- Custom Notification Toast -->
+<div id="tpToast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm rounded-2xl bg-[#12121A] text-white border border-white/15 px-4 py-3.5 shadow-2xl flex items-center gap-3 text-sm">
+  <span class="w-2.5 h-2.5 rounded-full bg-[#1E9E88] shrink-0"></span>
+  <span id="tpToastText">Ready!</span>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // =========================================================================
+  // PAYMENT PAGE LINKS (Replace with your live checkout URLs when ready)
+  // You can use one shared URL per payment plan, or set course-specific links.
+  // =========================================================================
+  const PAYMENT_LINKS = {
+    full: {
+      default: 'https://YOUR-FULL-PAYMENT-PAGE-URL.com',
+      'Artificial Intelligence': '',
+      'Data Analysis': '',
+      'Cybersecurity': '',
+      'AI Automation': ''
+    },
+    installment: {
+      default: 'https://YOUR-INSTALLMENT-PAYMENT-PAGE-URL.com',
+      'Artificial Intelligence': '',
+      'Data Analysis': '',
+      'Cybersecurity': '',
+      'AI Automation': ''
+    }
+  };
+
+  // Track durations & cohort midpoint deadlines
+  const COURSE_DETAILS = {
+    'Artificial Intelligence': { weeks: 10, midpointWeek: 5 },
+    'Data Analysis': { weeks: 10, midpointWeek: 5 },
+    'Cybersecurity': { weeks: 12, midpointWeek: 6 },
+    'AI Automation': { weeks: 6, midpointWeek: 3 }
+  };
+
+  let activePlan = 'full';
+  let selectedCourse = '';
+
+  // --- 1. Theme Switcher (Light / Dark) ---
+  const rootEl = document.documentElement;
+  const themeToggleBtn = document.getElementById('themeToggle');
+  const iconMoon = document.getElementById('themeIconMoon');
+  const iconSun = document.getElementById('themeIconSun');
+
+  function applyTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+      iconMoon.classList.add('hidden');
+      iconSun.classList.remove('hidden');
+    } else {
+      iconSun.classList.add('hidden');
+      iconMoon.classList.remove('hidden');
+    }
+  }
+
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const current = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(current);
+    showToast(`Switched to ${current} theme`);
+  });
+
+  // --- 2. Payment Option Switcher (Full vs Installment) ---
+  const tabFull = document.getElementById('tabFull');
+  const tabInstallment = document.getElementById('tabInstallment');
+  const panelFull = document.getElementById('panelFull');
+  const panelInstallment = document.getElementById('panelInstallment');
+  const summaryGlow = document.getElementById('summaryGlow');
+  const summaryBadge = document.getElementById('summaryBadge');
+  const summaryPlanName = document.getElementById('summaryPlanName');
+  const summaryCourseName = document.getElementById('summaryCourseName');
+  const summaryBalanceRule = document.getElementById('summaryBalanceRule');
+  const dynamicMidpointNote = document.getElementById('dynamicMidpointNote');
+
+  function selectPaymentOption(plan) {
+    activePlan = plan;
+    const isFull = plan === 'full';
+
+    tabFull.setAttribute('aria-selected', isFull ? 'true' : 'false');
+    tabInstallment.setAttribute('aria-selected', !isFull ? 'true' : 'false');
+
+    panelFull.classList.toggle('hidden', !isFull);
+    panelInstallment.classList.toggle('hidden', isFull);
+
+    panelFull.classList.toggle('panel-animate', isFull);
+    panelInstallment.classList.toggle('panel-animate', !isFull);
+
+    if (isFull) {
+      summaryGlow.style.backgroundColor = '#FF5A36';
+      summaryBadge.textContent = 'Full Payment';
+      summaryBadge.style.backgroundColor = 'rgba(255, 90, 54, 0.2)';
+      summaryBadge.style.color = '#FF5A36';
+      summaryPlanName.textContent = 'Full Payment (One-Time)';
+      summaryBalanceRule.textContent = 'Settled in full upfront';
+      summaryBalanceRule.style.color = '#1E9E88';
+    } else {
+      summaryGlow.style.backgroundColor = '#1E9E88';
+      summaryBadge.textContent = 'Installment Plan';
+      summaryBadge.style.backgroundColor = 'rgba(30, 158, 136, 0.2)';
+      summaryBadge.style.color = '#1E9E88';
+      summaryPlanName.textContent = 'Installment Payment (2 Parts)';
+      updateCourseSummary();
+    }
+  }
+
+  // --- 3. Interactive 4-Course Selection (Synced Across Both Tabs) ---
+  function setSelectedCourse(courseName) {
+    selectedCourse = courseName;
+
+    document.querySelectorAll('[data-sync="course"]').forEach(input => {
+      input.value = courseName;
+    });
+
+    document.querySelectorAll('.course-choice-tile').forEach(tile => {
+      const isMatch = tile.getAttribute('data-course-value') === courseName;
+      tile.setAttribute('data-selected', isMatch ? 'true' : 'false');
+    });
+
+    updateCourseSummary();
+  }
+
+  function updateCourseSummary() {
+    summaryCourseName.textContent = selectedCourse || 'Not selected yet';
+    const info = COURSE_DETAILS[selectedCourse];
+
+    if (info) {
+      dynamicMidpointNote.textContent = `${selectedCourse} (${info.weeks} weeks): second installment due before the end of Week ${info.midpointWeek}.`;
+      if (activePlan === 'installment') {
+        summaryBalanceRule.textContent = `2nd payment due before end of Week ${info.midpointWeek}`;
+        summaryBalanceRule.style.color = '#E6A925';
+      }
+    } else {
+      dynamicMidpointNote.textContent = 'Select a course below to view its exact midpoint balance deadline.';
+      if (activePlan === 'installment') {
+        summaryBalanceRule.textContent = '2nd payment due before cohort midpoint';
+        summaryBalanceRule.style.color = '#E6A925';
+      }
+    }
+  }
+
+  document.querySelectorAll('.course-choice-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      setSelectedCourse(tile.getAttribute('data-course-value'));
+    });
+  });
+
+  // Sync text inputs across Full Payment & Installment Payment tabs
+  document.querySelectorAll('input[data-sync]:not([type="hidden"])').forEach(field => {
+    field.addEventListener('input', (e) => {
+      const key = field.getAttribute('data-sync');
+      const val = e.target.value;
+      document.querySelectorAll(`input[data-sync="${key}"]`).forEach(other => {
+        if (other !== field) other.value = val;
+      });
+    });
+  });
+
+  // Pre-fill via URL parameters if linked from course cards (e.g., /register?course=Data%20Analysis&plan=installment)
+  (function initFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const courseParam = params.get('course') || params.get('track');
+    const planParam = params.get('plan');
+
+    if (courseParam && COURSE_DETAILS[courseParam]) {
+      setSelectedCourse(courseParam);
+    }
+    if (planParam === 'installment') {
+      selectPaymentOption('installment');
+    }
+  })();
+
+  // --- 4. Form Validation & Payment Page Redirect ---
+  function handleRegistrationSubmit(form, plan) {
+    // Validate visible inputs first
+    const visibleValid = form.reportValidity();
+    if (!visibleValid) {
+      showToast('Please complete all required fields to continue.');
+      return;
+    }
+
+    if (!selectedCourse) {
+      showToast('Please select one of the four available courses.');
+      return;
+    }
+
+    const firstName = form.querySelector('[name="firstName"]').value.trim();
+    const lastName = form.querySelector('[name="lastName"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const whatsapp = form.querySelector('[name="whatsapp"]').value.trim();
+
+    // Persist learner registration snapshot locally
+    try {
+      localStorage.setItem('tpskills_registration', JSON.stringify({
+        plan,
+        firstName,
+        lastName,
+        email,
+        whatsapp,
+        course: selectedCourse,
+        timestamp: new Date().toISOString()
+      }));
+    } catch (_) {}
+
+    const planLinks = PAYMENT_LINKS[plan];
+    const targetUrl = (planLinks[selectedCourse] && planLinks[selectedCourse].trim()) || planLinks.default;
+    const isPlaceholder = !targetUrl || targetUrl.includes('YOUR-');
+
+    if (isPlaceholder) {
+      const planLabel = plan === 'full' ? 'Full Payment' : 'Installment Payment';
+      showToast(`${planLabel} ready for ${firstName} (${selectedCourse}). Add your checkout URL in PAYMENT_LINKS.${plan} when ready.`);
+      return;
+    }
+
+    const checkoutUrl = new URL(targetUrl);
+    checkoutUrl.searchParams.set('first_name', firstName);
+    checkoutUrl.searchParams.set('last_name', lastName);
+    checkoutUrl.searchParams.set('email', email);
+    checkoutUrl.searchParams.set('whatsapp', whatsapp);
+    checkoutUrl.searchParams.set('course', selectedCourse);
+    checkoutUrl.searchParams.set('plan', plan);
+
+    showToast('Redirecting to payment page...');
+    window.location.href = checkoutUrl.toString();
+  }
+
+  document.getElementById('fullPaymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleRegistrationSubmit(e.currentTarget, 'full');
+  });
+
+  document.getElementById('installmentPaymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleRegistrationSubmit(e.currentTarget, 'installment');
+  });
+
+  // --- 5. Spotlight Mouse Tracking ---
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // --- 6. Mobile Menu Drawer ---
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    hamburger.setAttribute('aria-expanded', !isHidden ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // --- 7. Scroll Progress + Directional Scroll Reveal ---
+  const progressBar = document.getElementById('progressBar');
+  const siteNav = document.getElementById('siteNav');
+  let lastScrollY = window.scrollY;
+  let scrollDirection = 'down';
+
+  function onScroll() {
+    const h = document.documentElement;
+    const maxScroll = h.scrollHeight - h.clientHeight;
+    const scrolled = maxScroll > 0 ? (h.scrollTop / maxScroll) * 100 : 0;
+    progressBar.style.width = scrolled + '%';
+
+    scrollDirection = window.scrollY < lastScrollY ? 'up' : 'down';
+    lastScrollY = window.scrollY;
+    siteNav.classList.toggle('nav-scrolled', window.scrollY > 24);
+  }
+
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const revealElements = document.querySelectorAll('.scroll-reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.toggle('scroll-reveal-up', scrollDirection === 'up');
+        requestAnimationFrame(() => entry.target.classList.add('is-visible'));
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // --- 8. Toast Helper ---
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('tpToast');
+    document.getElementById('tpToastText').textContent = msg;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 4200);
+  }
+</script>
+</body>
+</html>
