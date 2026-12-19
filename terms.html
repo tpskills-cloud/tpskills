@@ -312,7 +312,7 @@
       <div class="mt-7 flex flex-wrap items-center gap-3 hero-reveal d4">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[var(--paper-raised)] border border-[var(--line)] mono text-xs text-[var(--text)]">
           <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#FF5A36]"></i>
-          <span>Last updated: 7 December 2026</span>
+          <span>Last updated: 19 December 2026</span>
         </span>
         <a href="#contact-terms" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[var(--paper-raised)] border border-[var(--line)] hover:border-[#FF5A36] mono text-xs text-[var(--text-mute)] hover:text-[var(--text)] transition-colors">
           <i data-lucide="mail" class="w-3.5 h-3.5 text-[#1E9E88]"></i>
@@ -328,7 +328,7 @@
         <div class="space-y-3.5 text-sm">
           <div class="flex items-start gap-3">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#FF5A36] shrink-0 mt-0.5"></i>
-            <span class="text-[var(--text-mute)]"><strong class="text-[var(--text)]">Clear enrolment:</strong> Dates, fees, and flexible payment schedules are shared upfront.</span>
+            <span class="text-[var(--text-mute)]"><strong class="text-[var(--text)]">Two clear payment options:</strong> Pay via Full Payment upfront or a 2-part Installment Payment due before the cohort midpoint.</span>
           </div>
           <div class="flex items-start gap-3">
             <i data-lucide="award" class="w-4 h-4 text-[#1E9E88] shrink-0 mt-0.5"></i>
@@ -428,27 +428,53 @@
           <span>SECTION 02</span>
         </div>
         <h2 class="text-2xl sm:text-3xl mb-4">2. Registration, Tracks & Fees</h2>
-        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
-          Before confirming your seat, please review the track breakdown and enrolment details shared by our team—including cohort duration, live session format, tuition fees, payment schedule, any recommended basics, and capstone requirements. Your seat in a cohort is officially reserved once TPSkills sends your onboarding confirmation and your required payment is received.
+        <p class="text-[var(--text-mute)] text-base leading-relaxed mb-5">
+          Before confirming your seat, please review your chosen career track (Artificial Intelligence, Data Analysis, Cybersecurity, or AI Automation) along with the cohort duration, live session format, tuition fees, payment option, and capstone requirements. Your seat in a cohort is officially reserved once TPSkills receives your required payment (Full Payment or first installment) and emails your seat confirmation along with your direct cohort link.
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t border-[var(--line)]">
-          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
-            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
-              <i data-lucide="wallet" class="w-4 h-4 text-[#1E9E88]"></i>
-              <span>Flexible Payment Plans</span>
+
+        <!-- Payment Options Breakdown: Full Payment & Installment Payment -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-[var(--line)]">
+          <div class="p-5 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)]">
+                <i data-lucide="zap" class="w-4 h-4 text-[#FF5A36]"></i>
+                <span>Full Payment</span>
+              </div>
+              <span class="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FF5A36]/12 text-[#D8431F] dark:text-[#FF5A36] font-semibold">One-Time</span>
             </div>
-            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
-              When paying in instalments, the agreed amounts and due dates apply. Any effect of overdue or missed instalments is communicated clearly in your enrolment offer before classes begin.
+            <p class="text-xs sm:text-[13px] text-[var(--text-mute)] m-0 leading-relaxed">
+              Settle 100% of your track tuition upfront during registration. Learners who choose Full Payment enjoy uninterrupted access to all live cohort sessions, hands-on labs, project reviews, and certificate issuance from day one through graduation with no remaining balance due later.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
-            <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)] mb-1">
-              <i data-lucide="repeat" class="w-4 h-4 text-[#1E9E88]"></i>
-              <span>Track Switches & Refunds</span>
+
+          <div class="p-5 rounded-xl bg-[var(--paper)] border border-[var(--line)]">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 font-semibold text-sm text-[var(--text)]">
+                <i data-lucide="calendar-range" class="w-4 h-4 text-[#1E9E88]"></i>
+                <span>Installment Payment</span>
+              </div>
+              <span class="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1E9E88]/12 text-[#1E9E88] font-semibold">2 Parts</span>
             </div>
-            <p class="text-xs text-[var(--text-mute)] m-0 leading-relaxed">
-              Need to move to another track before your cohort kicks off? Message us early and we will assist subject to space. Cancellations and refund eligibility are governed by our Refund Policy.
+            <p class="text-xs sm:text-[13px] text-[var(--text-mute)] m-0 leading-relaxed">
+              Pay your first installment upon registration to lock in your seat, then settle the second (remaining) installment <strong class="text-[var(--text)] font-semibold">before the cohort midpoint</strong>—the halfway mark of your ongoing cohort (for example, before the end of Week 2 in a 4-week cohort, Week 3 in a 6-week track, Week 5 in a 10-week track, or Week 6 in a 12-week track).
             </p>
+          </div>
+        </div>
+
+        <!-- Overdue Installment Notice -->
+        <div class="mt-4 p-4 rounded-xl bg-[#E6A925]/[0.08] border border-[#E6A925]/30 flex items-start gap-3">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-[#D99B16] dark:text-[#E6A925] shrink-0 mt-0.5"></i>
+          <p class="text-xs sm:text-[13px] text-[var(--text-mute)] m-0 leading-relaxed">
+            <strong class="text-[var(--text)] font-semibold">Midpoint Balance Reminder:</strong> We send advance reminders to your registered email and WhatsApp before your midpoint deadline. If the second installment remains unpaid past the cohort midpoint, TPSkills may temporarily pause access to live classes, lab submissions, cohort channels, and certification until the balance is settled.
+          </p>
+        </div>
+
+        <!-- Track Switches & Refunds -->
+        <div class="mt-4 p-4 rounded-xl bg-[var(--paper)] border border-[var(--line)] flex items-start gap-3">
+          <i data-lucide="repeat" class="w-4 h-4 text-[#1E9E88] shrink-0 mt-0.5"></i>
+          <div class="text-xs sm:text-[13px] text-[var(--text-mute)] leading-relaxed">
+            <strong class="text-[var(--text)] font-semibold block mb-0.5">Track Switches & Refunds</strong>
+            Need to move to another track before your cohort kicks off? Message us early and we will assist subject to space and any fee difference. Cancellations, withdrawals, and refund calculations—whether paid via Full Payment or Installment Payment—are governed by our <a href="/refund" class="text-[#1E9E88] underline decoration-[#1E9E88]/40 underline-offset-4 hover:text-[#FF5A36] transition-colors font-medium">Refund Policy</a>.
           </div>
         </div>
       </article>
@@ -464,7 +490,7 @@
           Because our tracks are taught live online and kept current with fast-moving industry tools, TPSkills may occasionally need to adjust a start date, live session time, instructor lineup, or classroom platform. Whenever a change is necessary, we will notify enrolled learners as early as reasonably possible.
         </p>
         <p class="text-[var(--text-mute)] text-base leading-relaxed m-0">
-          If a significant adjustment makes it difficult for you to attend your cohort, please reach out right away so we can walk through practical alternatives—such as transferring to an upcoming cohort or reviewing your options under our Refund Policy if TPSkills cancels or substantially alters a track.
+          Where a start date or cohort timeline is shifted by TPSkills, any midpoint due date for learners enrolled on our <strong class="text-[var(--text)] font-semibold">Installment Payment</strong> plan will be adjusted proportionally to match the updated schedule. If a significant adjustment makes it difficult for you to attend your cohort, please reach out right away so we can walk through practical alternatives—such as transferring to an upcoming cohort or reviewing your options under our <a href="/refund" class="text-[#5B57E0] underline decoration-[#5B57E0]/40 underline-offset-4 hover:text-[#FF5A36] transition-colors font-medium">Refund Policy</a> if TPSkills cancels or substantially alters a track.
         </p>
       </article>
 
@@ -493,7 +519,7 @@
           </li>
         </ul>
         <p class="text-[var(--text-mute)] text-sm leading-relaxed m-0 pt-4 border-t border-[var(--line)]">
-          To protect our learning environment, TPSkills may temporarily suspend or restrict access in response to a serious or repeated violation—providing advance notice wherever practical and without limiting your statutory rights.
+          To protect our learning environment and uphold fair enrolment standards, TPSkills may temporarily suspend or restrict access in response to a serious or repeated conduct violation, or where a learner on the <strong class="text-[var(--text)] font-medium">Installment Payment</strong> plan has not settled their second installment by the cohort midpoint—providing advance notice wherever practical and without limiting your statutory rights.
         </p>
       </article>
 
@@ -520,7 +546,7 @@
         </div>
         <h2 class="text-2xl sm:text-3xl mb-4">6. Certificates & Career Guidance</h2>
         <p class="text-[var(--text-mute)] text-base leading-relaxed mb-4">
-          Each TPSkills Certificate of Completion represents real applied competence. Certificates are awarded once you satisfy the attendance, coursework, and capstone project benchmarks specified for your chosen track.
+          Each TPSkills Certificate of Completion represents real applied competence. Certificates are awarded once you satisfy the attendance, coursework, and capstone project benchmarks specified for your chosen track and have settled your full tuition (either via <strong class="text-[var(--text)] font-semibold">Full Payment</strong> or by completing both parts of the <strong class="text-[var(--text)] font-semibold">Installment Payment</strong> plan).
         </p>
         <p class="text-[var(--text-mute)] text-base leading-relaxed m-0">
           Where career readiness support is provided—such as portfolio critiques, interview pointers, or community introductions—it is intended to strengthen your positioning. Because hiring and contracting choices are always made independently by employers and clients, TPSkills cannot guarantee specific job placements or earnings.
@@ -565,7 +591,7 @@
       </div>
       <h2 class="text-3xl sm:text-4xl text-white leading-tight">Questions about these terms?</h2>
       <p class="mt-3 text-[#A4A1B8] text-base m-0">
-        Need clarification on enrolment, payment schedules, or cohort policies before you join? Our team is happy to help.
+        Need clarification on Full Payment, Installment Payment midpoint deadlines, or cohort policies before you join? Our team is happy to help.
       </p>
     </div>
 
