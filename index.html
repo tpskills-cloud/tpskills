@@ -1,3 +1,8 @@
+
+
+
+TXT icon
+TPSkills_Frontpage
 <!DOCTYPE html>
 <html lang="en" data-theme="light" class="scroll-smooth">
 <head>
@@ -297,8 +302,185 @@
     color: #12121A;
   }
 
+  /* 4-Step Animated Cohort Journey */
+  .journey-stage-grid {
+    background-size: 28px 28px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  }
+
+  .journey-left-item {
+    position: relative;
+    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    border-radius: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-left: -14px;
+    margin-right: -14px;
+    cursor: pointer;
+  }
+  .journey-left-item[data-state="active"] {
+    background: rgba(255, 255, 255, 0.055);
+  }
+  .journey-left-item[data-state="active"] .journey-left-badge {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--step-color) 65%, transparent), 0 0 20px -4px var(--step-color);
+    transform: scale(1.06);
+  }
+  .journey-left-badge {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+
+  .journey-node {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+  }
+  .journey-node:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .journey-node[data-state="active"] {
+    background: color-mix(in srgb, var(--step-color) 11%, rgba(255, 255, 255, 0.04));
+    border-color: color-mix(in srgb, var(--step-color) 70%, transparent);
+    box-shadow: 0 18px 38px -18px color-mix(in srgb, var(--step-color) 65%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: translateX(4px) scale(1.015);
+  }
+  .journey-node[data-state="done"] {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: color-mix(in srgb, var(--step-color) 35%, rgba(255, 255, 255, 0.1));
+  }
+  .journey-node[data-state="upcoming"] {
+    opacity: 0.68;
+  }
+
+  .journey-icon-box {
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .journey-node[data-state="active"] .journey-icon-box {
+    transform: scale(1.08);
+    box-shadow: 0 0 24px -4px var(--step-color);
+  }
+
+  @keyframes stepHaloPulse {
+    0% { transform: scale(1); opacity: 0.65; }
+    100% { transform: scale(1.48); opacity: 0; }
+  }
+  .journey-icon-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    border: 1.5px solid var(--step-color);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .journey-node[data-state="active"] .journey-icon-ring {
+    animation: stepHaloPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  @keyframes stepProgressFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .journey-node-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--step-color), #ffffff);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  .journey-node[data-state="active"] .journey-node-progress {
+    opacity: 1;
+    animation: stepProgressFill var(--step-duration, 3400ms) linear forwards;
+  }
+  .journey-stage-paused .journey-node[data-state="active"] .journey-node-progress {
+    animation-play-state: paused;
+  }
+  .journey-node[data-state="done"] .journey-node-progress {
+    opacity: 0.45;
+    transform: scaleX(1);
+    animation: none;
+  }
+
+  /* Animated Connector Arrows Between 01 -> 02 -> 03 -> 04 */
+  .journey-arrow-wrap {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding-left: 34px;
+    gap: 12px;
+  }
+  @keyframes arrowDashFlow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes arrowHeadBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(2.5px); }
+  }
+  .journey-arrow-svg {
+    overflow: visible;
+  }
+  .journey-arrow-base {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 2;
+    fill: none;
+    transition: stroke 0.35s ease;
+  }
+  .journey-arrow-flow {
+    stroke: var(--arrow-color, #FF5A36);
+    stroke-width: 2.4;
+    stroke-dasharray: 5 5;
+    fill: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .journey-arrow-head {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.35s ease, filter 0.35s ease;
+  }
+  .journey-arrow-wrap[data-arrow-state="flowing"] .journey-arrow-flow {
+    opacity: 1;
+    animation: arrowDashFlow 0.75s linear infinite;
+  }
+  .journey-arrow-wrap[data-arrow-state="flowing"] .journey-arrow-head {
+    stroke: var(--arrow-color, #FF5A36);
+    filter: drop-shadow(0 0 6px var(--arrow-color, #FF5A36));
+    animation: arrowHeadBounce 1.1s ease-in-out infinite;
+  }
+  .journey-arrow-wrap[data-arrow-state="done"] .journey-arrow-base {
+    stroke: color-mix(in srgb, var(--arrow-color, #FF5A36) 75%, transparent);
+  }
+  .journey-arrow-wrap[data-arrow-state="done"] .journey-arrow-head {
+    stroke: var(--arrow-color, #FF5A36);
+  }
+  .journey-arrow-label {
+    opacity: 0.42;
+    transition: opacity 0.35s ease, color 0.35s ease;
+  }
+  .journey-arrow-wrap[data-arrow-state="flowing"] .journey-arrow-label {
+    opacity: 1;
+    color: #ffffff;
+  }
+  .journey-arrow-wrap[data-arrow-state="done"] .journey-arrow-label {
+    opacity: 0.72;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .scroll-reveal, .hero-reveal, .animate-float, .marquee-track {
+    .scroll-reveal, .hero-reveal, .animate-float, .marquee-track, .journey-icon-ring, .journey-node-progress, .journey-arrow-flow, .journey-arrow-head {
       animation: none !important;
       transition: none !important;
       opacity: 1 !important;
@@ -983,7 +1165,7 @@
   <div class="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-[#FF5A36]/15 blur-[110px]"></div>
   <div class="pointer-events-none absolute bottom-0 right-10 w-96 h-96 rounded-full bg-[#5B57E0]/15 blur-[110px]"></div>
 
-  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 relative z-10 items-start">
+  <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 relative z-10 items-center">
     <!-- Left Column: 4 Steps to Your Next Cohort -->
     <div class="lg:col-span-6">
       <div class="mono text-xs uppercase tracking-widest text-[#FF5A36] mb-3 flex items-center gap-2">
@@ -991,120 +1173,246 @@
         <span>HOW TO REGISTER</span>
       </div>
       <h2 class="text-3xl sm:text-5xl text-white leading-tight">Four steps to your next cohort</h2>
-      <p class="mt-4 text-[#A4A1B8] text-base max-w-[46ch]">
-        No lengthy admissions exams. Reserve your seat, connect with an advisor, and get onboarded before day one.
+      <p class="mt-4 text-[#A4A1B8] text-base max-w-[48ch]">
+        No lengthy admissions exams. Select your track, complete your registration, and get fully onboarded before day one.
       </p>
 
-      <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
-        <div class="py-5 flex items-start gap-5 group">
-          <span class="mono text-sm font-semibold text-[#FF5A36] px-2.5 py-1 rounded-md bg-[#FF5A36]/15 shrink-0">01</span>
+      <div class="mt-9 divide-y divide-white/10 border-y border-white/10" id="journeyLeftList">
+        <div class="journey-left-item py-5 flex items-start gap-5 group" data-step-trigger="0" data-state="active" style="--step-color:#FF5A36;">
+          <span class="journey-left-badge mono text-sm font-semibold text-[#FF5A36] px-2.5 py-1 rounded-md bg-[#FF5A36]/15 shrink-0">01</span>
           <p class="text-sm sm:text-base text-[#A4A1B8] m-0">
             <strong class="text-white font-semibold block mb-0.5">Choose your track.</strong>
             Choose your preferred career pathway from Artificial Intelligence, Data Analysis, Cybersecurity, or AI Automation.
           </p>
         </div>
-        <div class="py-5 flex items-start gap-5 group">
-          <span class="mono text-sm font-semibold text-[#1E9E88] px-2.5 py-1 rounded-md bg-[#1E9E88]/15 shrink-0">02</span>
+
+        <div class="journey-left-item py-5 flex items-start gap-5 group" data-step-trigger="1" data-state="upcoming" style="--step-color:#1E9E88;">
+          <span class="journey-left-badge mono text-sm font-semibold text-[#1E9E88] px-2.5 py-1 rounded-md bg-[#1E9E88]/15 shrink-0">02</span>
           <p class="text-sm sm:text-base text-[#A4A1B8] m-0">
-            <strong class="text-white font-semibold block mb-0.5">Reach out.</strong>
-            Submit the registration form or message us directly on WhatsApp or email with the track you want.
+            <strong class="text-white font-semibold block mb-0.5">Complete your registration.</strong>
+            Submit your registration form and select the payment plan that works best for you.
           </p>
         </div>
-        <div class="py-5 flex items-start gap-5 group">
-          <span class="mono text-sm font-semibold text-[#5B57E0] px-2.5 py-1 rounded-md bg-[#5B57E0]/20 shrink-0">03</span>
+
+        <div class="journey-left-item py-5 flex items-start gap-5 group" data-step-trigger="2" data-state="upcoming" style="--step-color:#5B57E0;">
+          <span class="journey-left-badge mono text-sm font-semibold text-[#5B57E0] px-2.5 py-1 rounded-md bg-[#5B57E0]/20 shrink-0">03</span>
           <p class="text-sm sm:text-base text-[#A4A1B8] m-0">
             <strong class="text-white font-semibold block mb-0.5">Confirm your seat.</strong>
-            We'll walk you through necessary schedule and flexible payment details to get you started.
+            Once your registration is finalized, we will email your confirmation along with the direct link to your cohort.
           </p>
         </div>
-        <div class="py-5 flex items-start gap-5 group">
-          <span class="mono text-sm font-semibold text-[#E6A925] px-2.5 py-1 rounded-md bg-[#E6A925]/15 shrink-0">04</span>
+
+        <div class="journey-left-item py-5 flex items-start gap-5 group" data-step-trigger="3" data-state="upcoming" style="--step-color:#E6A925;">
+          <span class="journey-left-badge mono text-sm font-semibold text-[#E6A925] px-2.5 py-1 rounded-md bg-[#E6A925]/15 shrink-0">04</span>
           <p class="text-sm sm:text-base text-[#A4A1B8] m-0">
             <strong class="text-white font-semibold block mb-0.5">Get onboarded.</strong>
-            You'll join your cohort group and get everything you need before day one.
+            Join your cohort group and receive all the schedules, tools, and resources you need to start strong on day one.
           </p>
+        </div>
+      </div>
+
+      <!-- Direct Contact Channels -->
+      <div class="mt-7 flex flex-wrap items-center gap-3.5">
+        <span class="mono text-[11px] uppercase tracking-wider text-[#A4A1B8]">Questions? Reach us directly:</span>
+        <div class="flex items-center gap-3">
+          <a href="mailto:techpromptskillss@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs sm:text-sm font-medium transition-colors" aria-label="Email TPSkills">
+            <img class="w-4 h-4 object-contain" src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" alt="Gmail">
+            <span>Gmail</span>
+          </a>
+          <a href="https://wa.me/2348164267005" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs sm:text-sm font-medium transition-colors" aria-label="Contact TPSkills on WhatsApp">
+            <img class="w-4 h-4 object-contain" src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+            <span>WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Registration Form Card -->
+    <!-- Right Column: Interactive Animated 01 -> 04 Journey Visualizer -->
     <div class="lg:col-span-6">
-      <div class="rounded-[22px] bg-white/[0.05] border border-white/15 p-6 sm:p-9 backdrop-blur-xl shadow-2xl">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-2xl text-white">Register your interest</h3>
-          <span class="mono text-[11px] px-2.5 py-1 rounded-full bg-[#1E9E88]/20 text-[#1E9E88]">Rolling Admissions</span>
+      <div id="journeyVisualizer" class="relative rounded-[24px] bg-white/[0.04] border border-white/15 backdrop-blur-xl shadow-2xl overflow-hidden journey-stage-grid">
+        <!-- Dynamic Ambient Corner Glow -->
+        <div id="journeyAmbientGlow" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-[90px] opacity-30 transition-colors duration-700" style="background-color:#FF5A36;"></div>
+
+        <!-- Window Header Bar -->
+        <div class="relative z-10 px-5 py-3.5 border-b border-white/10 bg-[#12121A]/75 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF5A36]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#E6A925]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1E9E88]"></span>
+            <span class="mono text-[11px] text-[#A4A1B8] ml-2 hidden sm:inline">tpskills://cohort-journey</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span id="journeyStepCounter" class="mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FF5A36]/15 text-[#FF5A36] border border-[#FF5A36]/30 transition-colors duration-300">
+              STEP 01 / 04
+            </span>
+            <button type="button" id="journeyPauseBtn" aria-label="Pause or resume journey animation" class="w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 flex items-center justify-center text-[#F2F0F7] transition-colors cursor-pointer">
+              <i data-lucide="pause" id="journeyPauseIcon" class="w-3.5 h-3.5"></i>
+              <i data-lucide="play" id="journeyPlayIcon" class="w-3.5 h-3.5 hidden"></i>
+            </button>
+          </div>
         </div>
-        <p class="text-sm text-[#A4A1B8]">
-          Share your details and preferred course. Our team will contact you with the next steps.
-        </p>
 
-        <form id="registrationForm" class="mt-6 space-y-4" action="mailto:techpromptskillss@gmail.com" method="post" enctype="text/plain">
-          <div>
-            <label for="register-email" class="block mono text-xs uppercase tracking-wider text-[#A4A1B8] mb-1.5">Email address</label>
-            <input
-              id="register-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="you@example.com"
-              required
-              class="w-full px-4 py-3.5 rounded-xl bg-white/[0.07] border border-white/20 text-white placeholder-[#A4A1B8]/60 text-sm focus:outline-none focus:border-[#FF5A36] transition-colors"
-            >
+        <!-- Animated 01 -> 04 Icon & Arrow Flow Pipeline -->
+        <div class="relative z-10 p-5 sm:p-7">
+
+          <!-- STEP 01 NODE -->
+          <div class="journey-node p-4 sm:p-4.5" data-step-node="0" data-state="active" style="--step-color:#FF5A36;">
+            <div class="flex items-center gap-4">
+              <div class="journey-icon-box w-12 h-12 rounded-[13px] bg-[#FF5A36]/18 border border-[#FF5A36]/40 text-[#FF5A36] flex items-center justify-center shrink-0">
+                <span class="journey-icon-ring"></span>
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="mono text-[11px] font-semibold text-[#FF5A36]">01</span>
+                    <h3 class="text-base sm:text-lg text-white font-display leading-snug">Choose your track</h3>
+                  </div>
+                  <span class="journey-status-badge mono text-[10px] px-2 py-0.5 rounded-full bg-[#FF5A36]/20 text-[#FF5A36] shrink-0">ACTIVE</span>
+                </div>
+
+                <div class="mt-2 flex flex-wrap gap-1.5" id="journeyTrackChips">
+                  <span data-track-chip="Artificial Intelligence" class="mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.08] text-white/90 border border-white/10 transition-colors">AI</span>
+                  <span data-track-chip="Data Analysis" class="mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] text-[#A4A1B8] border border-white/10 transition-colors">Data Analysis</span>
+                  <span data-track-chip="Cybersecurity" class="mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] text-[#A4A1B8] border border-white/10 transition-colors">Cybersecurity</span>
+                  <span data-track-chip="AI Automation" class="mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] text-[#A4A1B8] border border-white/10 transition-colors">AI Automation</span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-node-progress"></div>
           </div>
 
-          <div>
-            <label for="register-phone" class="block mono text-xs uppercase tracking-wider text-[#A4A1B8] mb-1.5">Phone number</label>
-            <input
-              id="register-phone"
-              name="phone"
-              type="tel"
-              autocomplete="tel"
-              placeholder="+234 800 000 0000"
-              required
-              class="w-full px-4 py-3.5 rounded-xl bg-white/[0.07] border border-white/20 text-white placeholder-[#A4A1B8]/60 text-sm focus:outline-none focus:border-[#FF5A36] transition-colors"
-            >
+          <!-- ANIMATED ARROW 01 -> 02 -->
+          <div class="journey-arrow-wrap" data-step-arrow="0" data-arrow-state="flowing" style="--arrow-color:#FF5A36;">
+            <svg class="journey-arrow-svg w-6 h-8 shrink-0" viewBox="0 0 24 32" aria-hidden="true">
+              <line class="journey-arrow-base" x1="12" y1="0" x2="12" y2="25" />
+              <line class="journey-arrow-flow" x1="12" y1="0" x2="12" y2="25" />
+              <polyline class="journey-arrow-head" points="6,20 12,27 18,20" />
+            </svg>
+            <span class="journey-arrow-label mono text-[10px] uppercase tracking-widest text-[#A4A1B8]">Track selected · Proceed to register</span>
           </div>
 
-          <div>
-            <label for="register-course" class="block mono text-xs uppercase tracking-wider text-[#A4A1B8] mb-1.5">Preferred course</label>
-            <select
-              id="register-course"
-              name="course"
-              required
-              class="w-full px-4 py-3.5 rounded-xl bg-[#1B1B26] border border-white/20 text-white text-sm focus:outline-none focus:border-[#FF5A36] transition-colors"
-            >
-              <option value="" selected disabled>Select a course</option>
-              <option value="Artificial Intelligence">Artificial Intelligence</option>
-              <option value="Data Analysis">Data Analysis</option>
-              <option value="Cybersecurity">Cybersecurity</option>
-              <option value="AI Automation">AI Automation</option>
-            </select>
+          <!-- STEP 02 NODE -->
+          <div class="journey-node p-4 sm:p-4.5" data-step-node="1" data-state="upcoming" style="--step-color:#1E9E88;">
+            <div class="flex items-center gap-4">
+              <div class="journey-icon-box w-12 h-12 rounded-[13px] bg-[#1E9E88]/18 border border-[#1E9E88]/40 text-[#1E9E88] flex items-center justify-center shrink-0">
+                <span class="journey-icon-ring"></span>
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="mono text-[11px] font-semibold text-[#1E9E88]">02</span>
+                    <h3 class="text-base sm:text-lg text-white font-display leading-snug">Complete your registration</h3>
+                  </div>
+                  <span class="journey-status-badge mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-[#A4A1B8] shrink-0">NEXT</span>
+                </div>
+
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 mono text-[10px] px-2.5 py-0.5 rounded-md bg-[#1E9E88]/12 text-[#1E9E88] border border-[#1E9E88]/25">
+                    <i data-lucide="file-text" class="w-3 h-3"></i>
+                    <span>Registration Form</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 mono text-[10px] px-2.5 py-0.5 rounded-md bg-white/[0.06] text-[#A4A1B8] border border-white/10">
+                    <i data-lucide="credit-card" class="w-3 h-3"></i>
+                    <span>Flexible Payment Plan</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-node-progress"></div>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <button class="btn-tp btn-coral flex-1 !py-4 !text-base" type="submit">
-              <span>Register now</span>
-              <i data-lucide="send" class="w-4 h-4"></i>
-            </button>
-            <button type="button" onclick="registerViaWhatsApp()" class="btn-tp bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-white !py-4 px-5 text-sm">
-              <span>Fast-track via WhatsApp</span>
-            </button>
+          <!-- ANIMATED ARROW 02 -> 03 -->
+          <div class="journey-arrow-wrap" data-step-arrow="1" data-arrow-state="idle" style="--arrow-color:#1E9E88;">
+            <svg class="journey-arrow-svg w-6 h-8 shrink-0" viewBox="0 0 24 32" aria-hidden="true">
+              <line class="journey-arrow-base" x1="12" y1="0" x2="12" y2="25" />
+              <line class="journey-arrow-flow" x1="12" y1="0" x2="12" y2="25" />
+              <polyline class="journey-arrow-head" points="6,20 12,27 18,20" />
+            </svg>
+            <span class="journey-arrow-label mono text-[10px] uppercase tracking-widest text-[#A4A1B8]">Plan confirmed · Dispatching cohort email</span>
           </div>
-        </form>
 
-        <!-- Direct Contact Links -->
-        <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span class="mono text-xs uppercase tracking-wider text-[#A4A1B8]">Direct Contact Channels</span>
-          <div class="flex items-center gap-4">
-            <a href="mailto:techpromptskillss@gmail.com" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-sm font-medium transition-colors" aria-label="Email TPSkills">
-              <img class="w-5 h-5 object-contain" src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" alt="Gmail">
-              <span>Gmail</span>
-            </a>
-            <a href="https://wa.me/2348000000000" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-sm font-medium transition-colors" aria-label="Contact TPSkills on WhatsApp">
-              <img class="w-5 h-5 object-contain" src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
-              <span>WhatsApp</span>
-            </a>
+          <!-- STEP 03 NODE -->
+          <div class="journey-node p-4 sm:p-4.5" data-step-node="2" data-state="upcoming" style="--step-color:#5B57E0;">
+            <div class="flex items-center gap-4">
+              <div class="journey-icon-box w-12 h-12 rounded-[13px] bg-[#5B57E0]/20 border border-[#5B57E0]/45 text-[#8783FF] flex items-center justify-center shrink-0">
+                <span class="journey-icon-ring"></span>
+                <i data-lucide="mail-check" class="w-5 h-5"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="mono text-[11px] font-semibold text-[#8783FF]">03</span>
+                    <h3 class="text-base sm:text-lg text-white font-display leading-snug">Confirm your seat</h3>
+                  </div>
+                  <span class="journey-status-badge mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-[#A4A1B8] shrink-0">QUEUED</span>
+                </div>
+
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 mono text-[10px] px-2.5 py-0.5 rounded-md bg-[#5B57E0]/18 text-[#B2AFFF] border border-[#5B57E0]/30">
+                    <i data-lucide="link-2" class="w-3 h-3"></i>
+                    <span>Direct Cohort Invite Emailed</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-node-progress"></div>
           </div>
+
+          <!-- ANIMATED ARROW 03 -> 04 -->
+          <div class="journey-arrow-wrap" data-step-arrow="2" data-arrow-state="idle" style="--arrow-color:#5B57E0;">
+            <svg class="journey-arrow-svg w-6 h-8 shrink-0" viewBox="0 0 24 32" aria-hidden="true">
+              <line class="journey-arrow-base" x1="12" y1="0" x2="12" y2="25" />
+              <line class="journey-arrow-flow" x1="12" y1="0" x2="12" y2="25" />
+              <polyline class="journey-arrow-head" points="6,20 12,27 18,20" />
+            </svg>
+            <span class="journey-arrow-label mono text-[10px] uppercase tracking-widest text-[#A4A1B8]">Seat locked · Welcome to your cohort</span>
+          </div>
+
+          <!-- STEP 04 NODE -->
+          <div class="journey-node p-4 sm:p-4.5" data-step-node="3" data-state="upcoming" style="--step-color:#E6A925;">
+            <div class="flex items-center gap-4">
+              <div class="journey-icon-box w-12 h-12 rounded-[13px] bg-[#E6A925]/18 border border-[#E6A925]/45 text-[#E6A925] flex items-center justify-center shrink-0">
+                <span class="journey-icon-ring"></span>
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="mono text-[11px] font-semibold text-[#E6A925]">04</span>
+                    <h3 class="text-base sm:text-lg text-white font-display leading-snug">Get onboarded</h3>
+                  </div>
+                  <span class="journey-status-badge mono text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-[#A4A1B8] shrink-0">LAUNCH</span>
+                </div>
+
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 mono text-[10px] px-2.5 py-0.5 rounded-md bg-[#E6A925]/15 text-[#F6C85F] border border-[#E6A925]/30">
+                    <i data-lucide="users" class="w-3 h-3"></i>
+                    <span>Cohort Group + Schedules &amp; Tools</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="journey-node-progress"></div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Interactive Step Selector Bar -->
+        <div class="relative z-10 px-5 py-3.5 border-t border-white/10 bg-[#12121A]/65 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2" id="journeyDotNav" aria-label="Select onboarding step">
+            <button type="button" data-step-dot="0" class="h-2 w-7 rounded-full bg-[#FF5A36] transition-all cursor-pointer border-0" aria-label="View step 01"></button>
+            <button type="button" data-step-dot="1" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer border-0" aria-label="View step 02"></button>
+            <button type="button" data-step-dot="2" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer border-0" aria-label="View step 03"></button>
+            <button type="button" data-step-dot="3" class="h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all cursor-pointer border-0" aria-label="View step 04"></button>
+          </div>
+          <span class="mono text-[10px] uppercase tracking-wider text-[#A4A1B8]">Click any step to preview</span>
         </div>
       </div>
     </div>
@@ -1253,13 +1561,20 @@
     });
   });
 
-  // Pre-select course in registration form when clicking "Register for [Track] ->"
+  // Highlight chosen track in Step 01 of the cohort journey when clicking "Register for [Track] ->"
   function selectTrackAndScroll(trackName) {
-    const select = document.getElementById('register-course');
-    if (select) {
-      select.value = trackName;
-      showToast(`Selected "${trackName}" — complete your details below!`);
+    document.querySelectorAll('#journeyTrackChips [data-track-chip]').forEach(chip => {
+      const isMatch = chip.getAttribute('data-track-chip') === trackName;
+      if (isMatch) {
+        chip.className = 'mono text-[10px] px-2 py-0.5 rounded-md bg-[#FF5A36]/25 text-white border border-[#FF5A36]/60 transition-colors';
+      } else {
+        chip.className = 'mono text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] text-[#A4A1B8] border border-white/10 transition-colors';
+      }
+    });
+    if (typeof setJourneyStep === 'function') {
+      setJourneyStep(0, true);
     }
+    showToast(`Selected "${trackName}" — follow the 4 steps below to join!`);
   }
 
   // --- 4. FAQ Accordion ---
@@ -1400,21 +1715,189 @@
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // --- 9. Registration Form & WhatsApp Fast-Track ---
-  function registerViaWhatsApp() {
-    const email = document.getElementById('register-email').value.trim();
-    const phone = document.getElementById('register-phone').value.trim();
-    const course = document.getElementById('register-course').value || 'a TPSkills Track';
-    const text = encodeURIComponent(
-      `Hello TPSkills! I would like to register for *${course}*.\nEmail: ${email || 'Not provided'}\nPhone: ${phone || 'Not provided'}`
-    );
-    window.open(`https://wa.me/2348164267005?text=${text}`, '_blank', 'noopener');
+  // --- 9. Animated 01 -> 04 Cohort Journey Controller ---
+  const journeyMeta = [
+    { num: '01', color: '#FF5A36', badgeBg: 'rgba(255, 90, 54, 0.18)', badgeBorder: 'rgba(255, 90, 54, 0.35)' },
+    { num: '02', color: '#1E9E88', badgeBg: 'rgba(30, 158, 136, 0.18)', badgeBorder: 'rgba(30, 158, 136, 0.35)' },
+    { num: '03', color: '#8783FF', badgeBg: 'rgba(91, 87, 224, 0.22)', badgeBorder: 'rgba(135, 131, 255, 0.4)' },
+    { num: '04', color: '#E6A925', badgeBg: 'rgba(230, 169, 37, 0.18)', badgeBorder: 'rgba(230, 169, 37, 0.35)' }
+  ];
+
+  const journeyVisualizer = document.getElementById('journeyVisualizer');
+  const journeyNodes = document.querySelectorAll('[data-step-node]');
+  const journeyLeftItems = document.querySelectorAll('[data-step-trigger]');
+  const journeyArrows = document.querySelectorAll('[data-step-arrow]');
+  const journeyDots = document.querySelectorAll('[data-step-dot]');
+  const journeyCounter = document.getElementById('journeyStepCounter');
+  const journeyGlow = document.getElementById('journeyAmbientGlow');
+  const journeyPauseBtn = document.getElementById('journeyPauseBtn');
+  const journeyPauseIcon = document.getElementById('journeyPauseIcon');
+  const journeyPlayIcon = document.getElementById('journeyPlayIcon');
+
+  const STEP_DURATION_MS = 3400;
+  let activeJourneyStep = 0;
+  let journeyPaused = false;
+  let journeyHoverPaused = false;
+  let journeyTimer = null;
+
+  function setJourneyStep(stepIdx, restartTimer = false) {
+    activeJourneyStep = stepIdx;
+    const meta = journeyMeta[stepIdx];
+
+    // Update ambient glow & step counter
+    if (journeyGlow) journeyGlow.style.backgroundColor = meta.color;
+    if (journeyCounter) {
+      journeyCounter.textContent = `STEP ${meta.num} / 04`;
+      journeyCounter.style.color = meta.color;
+      journeyCounter.style.backgroundColor = meta.badgeBg;
+      journeyCounter.style.borderColor = meta.badgeBorder;
+    }
+
+    // Update right-column animated nodes
+    journeyNodes.forEach((node, i) => {
+      const badge = node.querySelector('.journey-status-badge');
+      const progress = node.querySelector('.journey-node-progress');
+      const nodeColor = journeyMeta[i].color;
+
+      if (i < stepIdx) {
+        node.setAttribute('data-state', 'done');
+        if (badge) {
+          badge.textContent = 'DONE ✓';
+          badge.style.backgroundColor = journeyMeta[i].badgeBg;
+          badge.style.color = nodeColor;
+        }
+      } else if (i === stepIdx) {
+        node.setAttribute('data-state', 'active');
+        if (badge) {
+          badge.textContent = i === 3 ? 'READY ✓' : 'ACTIVE';
+          badge.style.backgroundColor = journeyMeta[i].badgeBg;
+          badge.style.color = nodeColor;
+        }
+        // Restart progress bar animation cleanly
+        if (progress) {
+          progress.style.animation = 'none';
+          void progress.offsetWidth;
+          progress.style.animation = '';
+        }
+      } else {
+        node.setAttribute('data-state', 'upcoming');
+        if (badge) {
+          badge.textContent = i === stepIdx + 1 ? 'NEXT' : 'UPCOMING';
+          badge.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+          badge.style.color = '#A4A1B8';
+        }
+      }
+    });
+
+    // Update synchronized left-column steps
+    journeyLeftItems.forEach((item, i) => {
+      item.setAttribute('data-state', i === stepIdx ? 'active' : (i < stepIdx ? 'done' : 'upcoming'));
+    });
+
+    // Update animated directional arrows (0 -> 1, 1 -> 2, 2 -> 3)
+    journeyArrows.forEach((arrow, i) => {
+      if (i < stepIdx) {
+        arrow.setAttribute('data-arrow-state', 'done');
+      } else if (i === stepIdx) {
+        arrow.setAttribute('data-arrow-state', 'flowing');
+      } else {
+        arrow.setAttribute('data-arrow-state', 'idle');
+      }
+    });
+
+    // Update bottom progress dots
+    journeyDots.forEach((dot, i) => {
+      if (i === stepIdx) {
+        dot.style.width = '28px';
+        dot.style.backgroundColor = meta.color;
+      } else if (i < stepIdx) {
+        dot.style.width = '8px';
+        dot.style.backgroundColor = journeyMeta[i].color;
+      } else {
+        dot.style.width = '8px';
+        dot.style.backgroundColor = 'rgba(255, 255, 255, 0.25)';
+      }
+    });
+
+    if (restartTimer && !journeyPaused && !journeyHoverPaused) {
+      startJourneyLoop();
+    }
   }
 
-  document.getElementById('registrationForm').addEventListener('submit', () => {
-    const course = document.getElementById('register-course').value || 'your chosen track';
-    showToast(`Opening mail client for ${course} registration...`);
+  function startJourneyLoop() {
+    clearInterval(journeyTimer);
+    if (journeyPaused || journeyHoverPaused) return;
+    journeyTimer = setInterval(() => {
+      setJourneyStep((activeJourneyStep + 1) % 4);
+    }, STEP_DURATION_MS);
+  }
+
+  function updatePauseVisuals() {
+    const isEffectivelyPaused = journeyPaused || journeyHoverPaused;
+    if (journeyVisualizer) {
+      journeyVisualizer.classList.toggle('journey-stage-paused', isEffectivelyPaused);
+    }
+    if (journeyPauseIcon && journeyPlayIcon) {
+      journeyPauseIcon.classList.toggle('hidden', journeyPaused);
+      journeyPlayIcon.classList.toggle('hidden', !journeyPaused);
+    }
+  }
+
+  // Click handlers for nodes, left step rows, and dots
+  journeyNodes.forEach((node, i) => {
+    node.addEventListener('click', () => setJourneyStep(i, true));
   });
+  journeyLeftItems.forEach((item, i) => {
+    item.addEventListener('click', () => setJourneyStep(i, true));
+  });
+  journeyDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => setJourneyStep(i, true));
+  });
+
+  if (journeyPauseBtn) {
+    journeyPauseBtn.addEventListener('click', () => {
+      journeyPaused = !journeyPaused;
+      updatePauseVisuals();
+      if (journeyPaused) {
+        clearInterval(journeyTimer);
+      } else {
+        setJourneyStep(activeJourneyStep, true);
+      }
+    });
+  }
+
+  if (journeyVisualizer) {
+    journeyVisualizer.addEventListener('mouseenter', () => {
+      journeyHoverPaused = true;
+      clearInterval(journeyTimer);
+      updatePauseVisuals();
+    });
+    journeyVisualizer.addEventListener('mouseleave', () => {
+      journeyHoverPaused = false;
+      updatePauseVisuals();
+      if (!journeyPaused) {
+        setJourneyStep(activeJourneyStep, true);
+      }
+    });
+  }
+
+  // Initialize and start auto-play when the section enters viewport
+  setJourneyStep(0, false);
+  const registerSection = document.getElementById('register');
+  if (registerSection) {
+    const journeyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!journeyPaused && !journeyHoverPaused) {
+            setJourneyStep(activeJourneyStep, true);
+          }
+        } else {
+          clearInterval(journeyTimer);
+        }
+      });
+    }, { threshold: 0.2 });
+    journeyObserver.observe(registerSection);
+  }
 
   // --- Toast Helper ---
   let toastTimer;
@@ -1430,3 +1913,4 @@
 </script>
 </body>
 </html>
+Structuring cohort registration layout
